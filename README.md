@@ -15,13 +15,10 @@ If my code works, please don't ask me why. 🤫
   </a>
 </p>
 
-## 📊 GitHub Stats
+## 🐛 My 2026: Bugs Made, Bugs Fixed
 
-<a href="https://github.com/tuanha-98">
-  <img height="150" alt="GitHub stats for tuanha-98" src="https://github-stats-extended.vercel.app/api?username=tuanha-98&amp;show_icons=true&amp;theme=tokyonight&amp;hide_border=true" />
-</a>
-<a href="https://github.com/tuanha-98?tab=repositories">
-  <img height="150" alt="Most used languages for tuanha-98" src="https://github-stats-extended.vercel.app/api/top-langs/?username=tuanha-98&amp;layout=compact&amp;theme=tokyonight&amp;hide_border=true" />
+<a href="https://git-wrapped.com/2026/tuanha-98">
+  <img alt="@tuanha-98's GitHub Wrapped 2026" src="https://git-wrapped.com/api/github/wrapped-card?username=tuanha-98&amp;theme=0" />
 </a>
 
 </div>
