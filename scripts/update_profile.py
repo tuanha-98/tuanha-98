@@ -249,6 +249,7 @@ def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
         "years": None,
         "languages": [],
         "weeks": [[0] * GRID_ROWS for _ in range(GRID_COLS)],
+        "weekly_counts": None,
     }
 
     state_file = ROOT / "assets" / ".profile-state.json"
@@ -256,7 +257,7 @@ def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
         try:
             saved = json.loads(state_file.read_text(encoding="utf-8"))
             if saved.get("contributions") is not None:
-                fallback = {key: saved[key] for key in fallback}
+                fallback = {key: saved.get(key, default) for key, default in fallback.items()}
         except (OSError, ValueError, KeyError, TypeError):
             pass
 
@@ -287,6 +288,7 @@ def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
             weeks {
               contributionDays {
                 contributionLevel
+                contributionCount
               }
             }
           }
@@ -349,13 +351,17 @@ def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
 
         raw_weeks = cal.get("weeks", [])
         weeks: list[list[int]] = []
+        weekly_counts: list[int] = []
         for wk in raw_weeks[-GRID_COLS:]:
-            days = [LEVEL_MAP.get(d["contributionLevel"], 0) for d in wk.get("contributionDays", [])]
+            raw_days = wk.get("contributionDays", [])
+            days = [LEVEL_MAP.get(d["contributionLevel"], 0) for d in raw_days]
+            weekly_counts.append(sum(int(d["contributionCount"]) for d in raw_days))
             while len(days) < GRID_ROWS:
                 days.append(0)
             weeks.append(days[:GRID_ROWS])
         while len(weeks) < GRID_COLS:
             weeks.insert(0, [0] * GRID_ROWS)
+            weekly_counts.insert(0, 0)
 
         return {
             "contributions": contributions,
@@ -364,6 +370,7 @@ def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
             "years": years,
             "languages": langs,
             "weeks": weeks,
+            "weekly_counts": weekly_counts,
         }
     except (urllib.error.URLError, KeyError, ValueError, TimeoutError):
         return fallback
@@ -375,7 +382,7 @@ def render_bento_top_svg(
     stats: dict[str, Any],
     now_vn: dt.datetime,
 ) -> str:
-    """Render Row 1: Spacious 368px-tall Terminal + 4-stat Profile Bento cards."""
+    """Render the terminal and profile charts."""
     p = theme[mode]
     swatches = theme["swatches"]
     langs = stats["languages"]
@@ -390,24 +397,6 @@ def render_bento_top_svg(
     t_gold = p["gold"]
     t_div = p.get("term_divider", p["divider"])
 
-    # Language bar in right Profile card (x=630..970, width=340)
-    bar_x = 630
-    bar_y = 258
-    bar_w = 340
-    bar_h = 10
-    seg_svg = []
-    cur_x = float(bar_x)
-    total_pct = sum(pct for _, pct in langs) or 100.0
-    for idx, (lname, pct) in enumerate(langs):
-        seg_w = (pct / total_pct) * bar_w
-        if idx == len(langs) - 1:
-            seg_w = max(2.0, (bar_x + bar_w) - cur_x)
-        color = lang_colors[idx % len(lang_colors)]
-        seg_svg.append(
-            f'<rect x="{cur_x:.1f}" y="{bar_y}" width="{seg_w:.1f}" height="{bar_h}" fill="{color}"/>'
-        )
-        cur_x += seg_w
-
     swatch_svg = []
     for idx, col_hex in enumerate(swatches):
         sx = 28 + idx * 26
@@ -415,15 +404,14 @@ def render_bento_top_svg(
             f'<rect x="{sx}" y="294" width="20" height="11" rx="2.5" fill="{col_hex}" stroke="{t_div}" stroke-opacity="0.25" stroke-width="0.6"/>'
         )
 
-    short_map = {"TypeScript": "TS", "JavaScript": "JS"}
-    top_langs_summary = " · ".join(
-        f"{short_map.get(k, k)} {pct:.0f}%" for k, pct in langs[:3]
-    ) or "Syncing…"
-
-    # GitHub's daily contribution levels make a compact weekly activity trend.
-    activity = [sum(week) for week in stats["weeks"]]
+    # Use exact weekly counts when available. Cached pre-upgrade data falls back
+    # to summed GitHub intensity levels and is labelled accordingly.
+    counts = stats.get("weekly_counts")
+    exact_counts = isinstance(counts, list) and len(counts) == GRID_COLS
+    activity = counts if exact_counts else [sum(week) for week in stats["weeks"]]
+    trend_label = "Contributions / week" if exact_counts else "Activity intensity / week"
     peak_activity = max(1, *activity)
-    chart_x, chart_y, chart_w, chart_h = 630.0, 309.0, 340.0, 34.0
+    chart_x, chart_y, chart_w, chart_h = 630.0, 126.0, 340.0, 79.0
     chart_points = [
         (chart_x + i * chart_w / (len(activity) - 1),
          chart_y + chart_h * (1 - value / peak_activity))
@@ -437,11 +425,31 @@ def render_bento_top_svg(
     )
     last_x, last_y = chart_points[-1]
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="611" viewBox="0 0 1000 382" role="img" aria-label="Tuanha-98 Terminal, Profile Stats and Weekly Activity Chart">
+    # A donut makes each language's share readable without a row of stat tiles.
+    donut_x, donut_y, donut_r = 672.0, 293.0, 28.0
+    circumference = 2 * 3.141592653589793 * donut_r
+    language_arcs = []
+    language_legend = []
+    offset = 0.0
+    total_pct = sum(pct for _, pct in langs) or 100.0
+    for idx, (name, pct) in enumerate(langs[:4]):
+        fraction = pct / total_pct
+        color = lang_colors[idx % len(lang_colors)]
+        arc_len = max(0.2, fraction * circumference - 1.8)
+        language_arcs.append(
+            f'<circle cx="{donut_x}" cy="{donut_y}" r="{donut_r}" fill="none" stroke="{color}" stroke-width="11" '
+            f'stroke-dasharray="{arc_len:.2f} {circumference - arc_len:.2f}" stroke-dashoffset="{-offset:.2f}"/>'
+        )
+        offset += fraction * circumference
+        label_y = 268 + idx * 19
+        language_legend.append(
+            f'<circle cx="744" cy="{label_y - 3.5}" r="3.5" fill="{color}"/>'
+            f'<text x="755" y="{label_y}" class="sans fg" font-size="10.5">{html.escape(name)}</text>'
+            f'<text x="970" y="{label_y}" text-anchor="end" class="mono muted" font-size="10.5">{pct:.0f}%</text>'
+        )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="611" viewBox="0 0 1000 382" role="img" aria-label="Tuanha-98 Terminal and Profile Activity and Language Charts">
   <defs>
-    <clipPath id="langBarClip">
-      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5"/>
-    </clipPath>
     <linearGradient id="termLine" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="{t_gold}" stop-opacity="0.9"/>
       <stop offset="55%" stop-color="{t_pri}" stop-opacity="0.7"/>
@@ -521,46 +529,36 @@ def render_bento_top_svg(
   </text>
   <rect x="166" y="329" width="8" height="15.5" rx="1.5" fill="{t_pri}" class="cursor"/>
 
-  <!-- ==================== RIGHT BENTO CARD: 4-STAT PROFILE (x=603..999, h=368) ==================== -->
+  <!-- ==================== RIGHT BENTO CARD: PROFILE CHARTS (x=603..999, h=368) ==================== -->
   <rect x="603" y="1" width="396" height="368" rx="13" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-opacity="{p["card_border_op"]}" stroke-width="1"/>
 
   <text x="630" y="36" class="sans pri" font-size="13.5" font-weight="700">&#10022; PROFILE</text>
 
-  <!-- 2x2 Generous Stat Boxes (All 4 Numbers Restored with Luxury Spacing) -->
-  <rect x="630" y="60" width="164" height="72" rx="10" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
-  <text x="646" y="83" class="sans muted" font-size="11.5">Contributions · 1Y</text>
-  <text x="646" y="117" class="mono fg" font-size="24" font-weight="700">{stat_value("contributions")}</text>
-
-  <rect x="806" y="60" width="164" height="72" rx="10" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
-  <text x="822" y="83" class="sans muted" font-size="11.5">Own repos</text>
-  <text x="822" y="117" class="mono fg" font-size="24" font-weight="700">{stat_value("public_repos")}</text>
-
-  <rect x="630" y="144" width="164" height="72" rx="10" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
-  <text x="646" y="167" class="sans muted" font-size="11.5">PRs · 1Y</text>
-  <text x="646" y="201" class="mono fg" font-size="24" font-weight="700">{stat_value("prs")}</text>
-
-  <rect x="806" y="144" width="164" height="72" rx="10" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
-  <text x="822" y="167" class="sans muted" font-size="11.5">On GitHub</text>
-  <text x="822" y="201" class="mono pri" font-size="24" font-weight="700">{tenure_value}</text>
-
-  <!-- Clean Single-Line Language Bar -->
-  <text x="630" y="246" class="sans muted" font-size="12">Top languages</text>
-  <text x="970" y="246" text-anchor="end" class="mono pri" font-size="11.5" font-weight="600">{html.escape(top_langs_summary)}</text>
-  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5" fill="{p["divider"]}" fill-opacity="0.22"/>
-  <g clip-path="url(#langBarClip)">
-    {"".join(seg_svg)}
-  </g>
-
-  <!-- Weekly contribution intensity trend -->
-  <line x1="630" y1="280" x2="970" y2="280" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
-  <text x="630" y="297" class="sans muted" font-size="11.5">Weekly activity</text>
-  <text x="970" y="297" text-anchor="end" class="mono muted" font-size="10.5">Last 16 weeks</text>
-  <line x1="630" y1="{chart_y + chart_h:.1f}" x2="970" y2="{chart_y + chart_h:.1f}" stroke="{p["divider"]}" stroke-opacity="0.22" stroke-width="1"/>
+  <!-- Contribution line chart: annual total and 16-week trend -->
+  <text x="630" y="64" class="sans muted" font-size="11.5">Contributions · 1Y</text>
+  <text x="630" y="100" class="mono fg" font-size="29" font-weight="700">{stat_value("contributions")}</text>
+  <text x="970" y="64" text-anchor="end" class="mono muted" font-size="10.5">16-WEEK TREND</text>
+  <text x="970" y="100" text-anchor="end" class="sans muted" font-size="10.5">{trend_label}</text>
+  <line x1="630" y1="126" x2="970" y2="126" stroke="{p["divider"]}" stroke-opacity="0.16" stroke-width="1"/>
+  <line x1="630" y1="165.5" x2="970" y2="165.5" stroke="{p["divider"]}" stroke-opacity="0.16" stroke-width="1"/>
+  <line x1="630" y1="205" x2="970" y2="205" stroke="{p["divider"]}" stroke-opacity="0.22" stroke-width="1"/>
   <path d="{chart_area}" fill="url(#activityFill)"/>
-  <polyline points="{chart_line}" fill="none" stroke="{p["primary"]}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="3.2" fill="{p["primary"]}" stroke="{p["card_bg"]}" stroke-width="1.3"/>
-  <text x="630" y="357" class="mono muted" font-size="9.5">Older</text>
-  <text x="970" y="357" text-anchor="end" class="mono muted" font-size="9.5">Recent</text>
+  <polyline points="{chart_line}" fill="none" stroke="{p["primary"]}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="3.6" fill="{p["primary"]}" stroke="{p["card_bg"]}" stroke-width="1.3"/>
+  <text x="630" y="221" class="mono muted" font-size="9.5">Older</text>
+  <text x="970" y="221" text-anchor="end" class="mono muted" font-size="9.5">Recent</text>
+
+  <!-- Language share donut with direct legend -->
+  <line x1="630" y1="235" x2="970" y2="235" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
+  <text x="630" y="252" class="sans muted" font-size="11.5">Language share</text>
+  <g transform="rotate(-90 {donut_x} {donut_y})">
+    <circle cx="{donut_x}" cy="{donut_y}" r="{donut_r}" fill="none" stroke="{p["divider"]}" stroke-opacity="0.2" stroke-width="11"/>
+    {"".join(language_arcs)}
+  </g>
+  <text x="{donut_x}" y="{donut_y + 3:.1f}" text-anchor="middle" class="mono pri" font-size="9.5" font-weight="700">CODE</text>
+  {"".join(language_legend)}
+  <line x1="630" y1="339" x2="970" y2="339" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
+  <text x="630" y="356" class="mono muted" font-size="10.5">{stat_value("public_repos")} repos · {stat_value("prs")} PRs · {tenure_value} on GitHub</text>
   </g>
 </svg>
 '''
@@ -916,7 +914,7 @@ def render_readme(theme: dict[str, Any], filenames: dict[str, str]) -> str:
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="{raw_base}/{filenames['top-dark']}" />
     <source media="(prefers-color-scheme: light)" srcset="{raw_base}/{filenames['top-light']}" />
-    <img alt="Terminal, GitHub stats, and weekly activity chart" src="{raw_base}/{filenames['top-dark']}" width="100%" />
+    <img alt="Terminal with contribution and language charts" src="{raw_base}/{filenames['top-dark']}" width="100%" />
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="{raw_base}/{filenames['bottom-dark']}" />
@@ -939,7 +937,7 @@ def main() -> None:
     state_file = assets_dir / ".profile-state.json"
 
     cur_state = {
-        "format_version": 2,
+        "format_version": 3,
         "theme": theme["id"],
         "contributions": stats["contributions"],
         "public_repos": stats["public_repos"],
@@ -947,6 +945,7 @@ def main() -> None:
         "years": stats["years"],
         "languages": [list(x) for x in stats["languages"]],
         "weeks": stats["weeks"],
+        "weekly_counts": stats["weekly_counts"],
     }
     if not FORCE_UPDATE and THEME_OVERRIDE not in THEMES and state_file.exists():
         try:

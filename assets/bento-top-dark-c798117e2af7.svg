@@ -1,8 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="611" viewBox="0 0 1000 382" role="img" aria-label="Tuanha-98 Terminal, Profile Stats and Weekly Activity Chart">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="611" viewBox="0 0 1000 382" role="img" aria-label="Tuanha-98 Terminal and Profile Activity and Language Charts">
   <defs>
-    <clipPath id="langBarClip">
-      <rect x="630" y="258" width="340" height="10" rx="5"/>
-    </clipPath>
     <linearGradient id="termLine" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#fef08a" stop-opacity="0.9"/>
       <stop offset="55%" stop-color="#2dd4bf" stop-opacity="0.7"/>
@@ -82,45 +79,35 @@
   </text>
   <rect x="166" y="329" width="8" height="15.5" rx="1.5" fill="#2dd4bf" class="cursor"/>
 
-  <!-- ==================== RIGHT BENTO CARD: 4-STAT PROFILE (x=603..999, h=368) ==================== -->
+  <!-- ==================== RIGHT BENTO CARD: PROFILE CHARTS (x=603..999, h=368) ==================== -->
   <rect x="603" y="1" width="396" height="368" rx="13" fill="#0f1c22" stroke="#2dd4bf" stroke-opacity="0.24" stroke-width="1"/>
 
   <text x="630" y="36" class="sans pri" font-size="13.5" font-weight="700">&#10022; PROFILE</text>
 
-  <!-- 2x2 Generous Stat Boxes (All 4 Numbers Restored with Luxury Spacing) -->
-  <rect x="630" y="60" width="164" height="72" rx="10" fill="#0a1419" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
-  <text x="646" y="83" class="sans muted" font-size="11.5">Contributions · 1Y</text>
-  <text x="646" y="117" class="mono fg" font-size="24" font-weight="700">1,168</text>
+  <!-- Contribution line chart: annual total and 16-week trend -->
+  <text x="630" y="64" class="sans muted" font-size="11.5">Contributions · 1Y</text>
+  <text x="630" y="100" class="mono fg" font-size="29" font-weight="700">1,168</text>
+  <text x="970" y="64" text-anchor="end" class="mono muted" font-size="10.5">16-WEEK TREND</text>
+  <text x="970" y="100" text-anchor="end" class="sans muted" font-size="10.5">Activity intensity / week</text>
+  <line x1="630" y1="126" x2="970" y2="126" stroke="#94a3b8" stroke-opacity="0.16" stroke-width="1"/>
+  <line x1="630" y1="165.5" x2="970" y2="165.5" stroke="#94a3b8" stroke-opacity="0.16" stroke-width="1"/>
+  <line x1="630" y1="205" x2="970" y2="205" stroke="#94a3b8" stroke-opacity="0.22" stroke-width="1"/>
+  <path d="M630.0,205.0 L630.0,176.8 L652.7,176.8 L675.3,165.5 L698.0,126.0 L720.7,171.1 L743.3,193.7 L766.0,188.1 L788.7,188.1 L811.3,188.1 L834.0,165.5 L856.7,148.6 L879.3,171.1 L902.0,165.5 L924.7,171.1 L947.3,148.6 L970.0,142.9 L970.0,205.0 Z" fill="url(#activityFill)"/>
+  <polyline points="630.0,176.8 652.7,176.8 675.3,165.5 698.0,126.0 720.7,171.1 743.3,193.7 766.0,188.1 788.7,188.1 811.3,188.1 834.0,165.5 856.7,148.6 879.3,171.1 902.0,165.5 924.7,171.1 947.3,148.6 970.0,142.9" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="970.0" cy="142.9" r="3.6" fill="#2dd4bf" stroke="#0f1c22" stroke-width="1.3"/>
+  <text x="630" y="221" class="mono muted" font-size="9.5">Older</text>
+  <text x="970" y="221" text-anchor="end" class="mono muted" font-size="9.5">Recent</text>
 
-  <rect x="806" y="60" width="164" height="72" rx="10" fill="#0a1419" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
-  <text x="822" y="83" class="sans muted" font-size="11.5">Own repos</text>
-  <text x="822" y="117" class="mono fg" font-size="24" font-weight="700">7</text>
-
-  <rect x="630" y="144" width="164" height="72" rx="10" fill="#0a1419" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
-  <text x="646" y="167" class="sans muted" font-size="11.5">PRs · 1Y</text>
-  <text x="646" y="201" class="mono fg" font-size="24" font-weight="700">2</text>
-
-  <rect x="806" y="144" width="164" height="72" rx="10" fill="#0a1419" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
-  <text x="822" y="167" class="sans muted" font-size="11.5">On GitHub</text>
-  <text x="822" y="201" class="mono pri" font-size="24" font-weight="700">2+ yrs</text>
-
-  <!-- Clean Single-Line Language Bar -->
-  <text x="630" y="246" class="sans muted" font-size="12">Top languages</text>
-  <text x="970" y="246" text-anchor="end" class="mono pri" font-size="11.5" font-weight="600">TS 47% · Solidity 41% · Go 11%</text>
-  <rect x="630" y="258" width="340" height="10" rx="5" fill="#94a3b8" fill-opacity="0.22"/>
-  <g clip-path="url(#langBarClip)">
-    <rect x="630.0" y="258" width="158.8" height="10" fill="#2dd4bf"/><rect x="788.8" y="258" width="140.1" height="10" fill="#38bdf8"/><rect x="928.9" y="258" width="38.1" height="10" fill="#a7f3d0"/><rect x="966.9" y="258" width="3.1" height="10" fill="#94a3b8"/>
+  <!-- Language share donut with direct legend -->
+  <line x1="630" y1="235" x2="970" y2="235" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
+  <text x="630" y="252" class="sans muted" font-size="11.5">Language share</text>
+  <g transform="rotate(-90 672.0 293.0)">
+    <circle cx="672.0" cy="293.0" r="28.0" fill="none" stroke="#94a3b8" stroke-opacity="0.2" stroke-width="11"/>
+    <circle cx="672.0" cy="293.0" r="28.0" fill="none" stroke="#2dd4bf" stroke-width="11" stroke-dasharray="80.36 95.57" stroke-dashoffset="-0.00"/><circle cx="672.0" cy="293.0" r="28.0" fill="none" stroke="#38bdf8" stroke-width="11" stroke-dasharray="70.68 105.25" stroke-dashoffset="-82.16"/><circle cx="672.0" cy="293.0" r="28.0" fill="none" stroke="#a7f3d0" stroke-width="11" stroke-dasharray="17.90 158.03" stroke-dashoffset="-154.64"/><circle cx="672.0" cy="293.0" r="28.0" fill="none" stroke="#94a3b8" stroke-width="11" stroke-dasharray="0.20 175.73" stroke-dashoffset="-174.35"/>
   </g>
-
-  <!-- Weekly contribution intensity trend -->
-  <line x1="630" y1="280" x2="970" y2="280" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
-  <text x="630" y="297" class="sans muted" font-size="11.5">Weekly activity</text>
-  <text x="970" y="297" text-anchor="end" class="mono muted" font-size="10.5">Last 16 weeks</text>
-  <line x1="630" y1="343.0" x2="970" y2="343.0" stroke="#94a3b8" stroke-opacity="0.22" stroke-width="1"/>
-  <path d="M630.0,343.0 L630.0,330.9 L652.7,330.9 L675.3,326.0 L698.0,309.0 L720.7,328.4 L743.3,338.1 L766.0,335.7 L788.7,335.7 L811.3,335.7 L834.0,326.0 L856.7,318.7 L879.3,328.4 L902.0,326.0 L924.7,328.4 L947.3,318.7 L970.0,316.3 L970.0,343.0 Z" fill="url(#activityFill)"/>
-  <polyline points="630.0,330.9 652.7,330.9 675.3,326.0 698.0,309.0 720.7,328.4 743.3,338.1 766.0,335.7 788.7,335.7 811.3,335.7 834.0,326.0 856.7,318.7 879.3,328.4 902.0,326.0 924.7,328.4 947.3,318.7 970.0,316.3" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="970.0" cy="316.3" r="3.2" fill="#2dd4bf" stroke="#0f1c22" stroke-width="1.3"/>
-  <text x="630" y="357" class="mono muted" font-size="9.5">Older</text>
-  <text x="970" y="357" text-anchor="end" class="mono muted" font-size="9.5">Recent</text>
+  <text x="672.0" y="296.0" text-anchor="middle" class="mono pri" font-size="9.5" font-weight="700">CODE</text>
+  <circle cx="744" cy="264.5" r="3.5" fill="#2dd4bf"/><text x="755" y="268" class="sans fg" font-size="10.5">TypeScript</text><text x="970" y="268" text-anchor="end" class="mono muted" font-size="10.5">47%</text><circle cx="744" cy="283.5" r="3.5" fill="#38bdf8"/><text x="755" y="287" class="sans fg" font-size="10.5">Solidity</text><text x="970" y="287" text-anchor="end" class="mono muted" font-size="10.5">41%</text><circle cx="744" cy="302.5" r="3.5" fill="#a7f3d0"/><text x="755" y="306" class="sans fg" font-size="10.5">Go</text><text x="970" y="306" text-anchor="end" class="mono muted" font-size="10.5">11%</text><circle cx="744" cy="321.5" r="3.5" fill="#94a3b8"/><text x="755" y="325" class="sans fg" font-size="10.5">Other</text><text x="970" y="325" text-anchor="end" class="mono muted" font-size="10.5">1%</text>
+  <line x1="630" y1="339" x2="970" y2="339" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
+  <text x="630" y="356" class="mono muted" font-size="10.5">7 repos · 2 PRs · 2+ yrs on GitHub</text>
   </g>
 </svg>
