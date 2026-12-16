@@ -8,19 +8,23 @@
   "languages": [
     [
       "TypeScript",
-      46.7
+      32.0
     ],
     [
       "Solidity",
-      41.2
+      26.0
+    ],
+    [
+      "Python",
+      24.0
     ],
     [
       "Go",
-      11.2
+      14.0
     ],
     [
-      "Other",
-      0.9
+      "SCSS",
+      4.0
     ]
   ],
   "weeks": [

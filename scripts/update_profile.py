@@ -31,6 +31,17 @@ GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 THEME_OVERRIDE = os.environ.get("THEME_OVERRIDE", "").strip().lower()
 FORCE_UPDATE = os.environ.get("FORCE_UPDATE", "").strip().lower() in {"1", "true", "yes"}
 
+# Language mix supplied from the user's GitWrapper report on 2026-12-16.
+# GitHub's repository language bytes measure a different population (owned,
+# public, non-fork repos), so do not silently replace this report on refresh.
+LANGUAGE_SNAPSHOT = [
+    ("TypeScript", 32.0),
+    ("Solidity", 26.0),
+    ("Python", 24.0),
+    ("Go", 14.0),
+    ("SCSS", 4.0),
+]
+
 THEMES: dict[str, dict[str, Any]] = {
     "qionghua": {
         "id": "qionghua",
@@ -53,7 +64,7 @@ THEMES: dict[str, dict[str, Any]] = {
             "secondary": "#7dd3fc",
             "gold": "#fef08a",
             "pill_bg": "#112b30",
-            "lang_colors": ["#2dd4bf", "#38bdf8", "#a7f3d0", "#94a3b8"],
+            "lang_colors": ["#2dd4bf", "#38bdf8", "#c084fc", "#fb923c", "#6366f1"],
             "grid": ["#162229", "#134e4a", "#0f766e", "#14b8a6", "#5eead4"],
             "snake_body": "#ff9f1c",
             "snake_head": "#ff4d4f",
@@ -80,7 +91,7 @@ THEMES: dict[str, dict[str, Any]] = {
             "secondary": "#0284c7",
             "gold": "#fef08a",
             "pill_bg": "#dff6f2",
-            "lang_colors": ["#0f766e", "#0284c7", "#14b8a6", "#64748b"],
+            "lang_colors": ["#0f766e", "#0284c7", "#7e22ce", "#c2410c", "#4338ca"],
             "grid": ["#e6f2f0", "#99f6e4", "#2dd4bf", "#0d9488", "#0f766e"],
             "snake_body": "#d97706",
             "snake_head": "#dc2626",
@@ -107,7 +118,7 @@ THEMES: dict[str, dict[str, Any]] = {
             "secondary": "#f472b6",
             "gold": "#fde68a",
             "pill_bg": "#271c42",
-            "lang_colors": ["#c084fc", "#f472b6", "#fbbf24", "#94a3b8"],
+            "lang_colors": ["#c084fc", "#f472b6", "#a78bfa", "#fb923c", "#60a5fa"],
             "grid": ["#1d1830", "#3b0764", "#6b21a8", "#a855f7", "#f472b6"],
             "snake_body": "#facc15",
             "snake_head": "#fb923c",
@@ -134,7 +145,7 @@ THEMES: dict[str, dict[str, Any]] = {
             "secondary": "#db2777",
             "gold": "#fde68a",
             "pill_bg": "#f3e8ff",
-            "lang_colors": ["#7e22ce", "#db2777", "#d97706", "#64748b"],
+            "lang_colors": ["#7e22ce", "#db2777", "#6d28d9", "#c2410c", "#2563eb"],
             "grid": ["#f1e8fa", "#e9d5ff", "#c084fc", "#9333ea", "#db2777"],
             "snake_body": "#ca8a04",
             "snake_head": "#ea580c",
@@ -161,7 +172,7 @@ THEMES: dict[str, dict[str, Any]] = {
             "secondary": "#f87171",
             "gold": "#fde68a",
             "pill_bg": "#251c12",
-            "lang_colors": ["#eab308", "#f87171", "#fb923c", "#94a3b8"],
+            "lang_colors": ["#eab308", "#f87171", "#c084fc", "#fb923c", "#60a5fa"],
             "grid": ["#19202e", "#451a03", "#9a3412", "#d97706", "#facc15"],
             "snake_body": "#22d3ee",
             "snake_head": "#3b82f6",
@@ -188,7 +199,7 @@ THEMES: dict[str, dict[str, Any]] = {
             "secondary": "#be123c",
             "gold": "#fde68a",
             "pill_bg": "#fef3c7",
-            "lang_colors": ["#b45309", "#be123c", "#d97706", "#64748b"],
+            "lang_colors": ["#b45309", "#be123c", "#7e22ce", "#c2410c", "#2563eb"],
             "grid": ["#f3efe6", "#fde68a", "#f59e0b", "#d97706", "#b91c1c"],
             "snake_body": "#0891b2",
             "snake_head": "#1d4ed8",
@@ -247,7 +258,7 @@ def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
         "public_repos": None,
         "prs": None,
         "years": None,
-        "languages": [],
+        "languages": LANGUAGE_SNAPSHOT,
         "weeks": [[0] * GRID_ROWS for _ in range(GRID_COLS)],
         "weekly_counts": None,
     }
@@ -261,6 +272,8 @@ def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
         except (OSError, ValueError, KeyError, TypeError):
             pass
 
+    fallback["languages"] = LANGUAGE_SNAPSHOT
+
     if not token:
         return fallback
 
@@ -270,17 +283,6 @@ def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
         createdAt
         allPublicRepos: repositories(privacy: PUBLIC, ownerAffiliations: OWNER, isFork: false) {
           totalCount
-        }
-        repositories(first: 100, privacy: PUBLIC, ownerAffiliations: OWNER, isFork: false) {
-          nodes {
-            name
-            languages(first: 8, orderBy: {field: SIZE, direction: DESC}) {
-              edges {
-                size
-                node { name }
-              }
-            }
-          }
         }
         contributionsCollection {
           contributionCalendar {
@@ -320,30 +322,6 @@ def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
         years = max(1, get_vn_now().year - created_year)
         public_repos = int(user["allPublicRepos"]["totalCount"])
 
-        lang_bytes: dict[str, int] = {}
-        ignored_langs = {"HTML", "CSS", "SCSS", "Makefile", "Shell", "Jupyter Notebook", "TeX"}
-        ignored_repos = {"tuanha-98"}
-        for repo in user["repositories"]["nodes"]:
-            if repo.get("name") in ignored_repos:
-                continue
-            for edge in repo["languages"]["edges"]:
-                lname = edge["node"]["name"]
-                if lname in ignored_langs:
-                    continue
-                lang_bytes[lname] = lang_bytes.get(lname, 0) + int(edge["size"])
-
-        total_bytes = sum(lang_bytes.values())
-        if total_bytes > 0:
-            ranked = sorted(lang_bytes.items(), key=lambda kv: kv[1], reverse=True)
-            top3 = ranked[:3]
-            other_bytes = sum(v for _, v in ranked[3:])
-            langs = [(k, round(v * 100.0 / total_bytes, 1)) for k, v in top3]
-            if other_bytes > 0:
-                rem = round(max(0.1, 100.0 - sum(pct for _, pct in langs)), 1)
-                langs.append(("Other", rem))
-        else:
-            langs = []
-
         cc = user["contributionsCollection"]
         cal = cc["contributionCalendar"]
         contributions = int(cal["totalContributions"])
@@ -368,7 +346,7 @@ def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
             "public_repos": public_repos,
             "prs": prs,
             "years": years,
-            "languages": langs,
+            "languages": LANGUAGE_SNAPSHOT,
             "weeks": weeks,
             "weekly_counts": weekly_counts,
         }
@@ -432,7 +410,7 @@ def render_bento_top_svg(
     language_legend = []
     offset = 0.0
     total_pct = sum(pct for _, pct in langs) or 100.0
-    for idx, (name, pct) in enumerate(langs[:4]):
+    for idx, (name, pct) in enumerate(langs[:5]):
         fraction = pct / total_pct
         color = lang_colors[idx % len(lang_colors)]
         arc_len = max(0.2, fraction * circumference - 1.8)
@@ -441,7 +419,7 @@ def render_bento_top_svg(
             f'stroke-dasharray="{arc_len:.2f} {circumference - arc_len:.2f}" stroke-dashoffset="{-offset:.2f}"/>'
         )
         offset += fraction * circumference
-        label_y = 268 + idx * 19
+        label_y = 263 + idx * 16
         language_legend.append(
             f'<circle cx="744" cy="{label_y - 3.5}" r="3.5" fill="{color}"/>'
             f'<text x="755" y="{label_y}" class="sans fg" font-size="10.5">{html.escape(name)}</text>'
@@ -550,7 +528,7 @@ def render_bento_top_svg(
 
   <!-- Language share donut with direct legend -->
   <line x1="630" y1="235" x2="970" y2="235" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
-  <text x="630" y="252" class="sans muted" font-size="11.5">Language share</text>
+  <text x="630" y="252" class="sans muted" font-size="11.5">Language share · GitWrapper snapshot</text>
   <g transform="rotate(-90 {donut_x} {donut_y})">
     <circle cx="{donut_x}" cy="{donut_y}" r="{donut_r}" fill="none" stroke="{p["divider"]}" stroke-opacity="0.2" stroke-width="11"/>
     {"".join(language_arcs)}
