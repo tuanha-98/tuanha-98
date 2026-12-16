@@ -543,11 +543,12 @@ def render_bento_top_svg(
 
 
 def build_snake_loop(weeks: list[list[int]], cols: int = GRID_COLS, rows: int = GRID_ROWS) -> list[tuple[int, int]]:
-    """Plan a cyclic game-safe route, visiting low-intensity cells before high ones."""
+    """Plan a cyclic game-safe route, preferring low-intensity cells."""
     start = (0, 0)
     body = tuple((0, r) for r in range(7))
     path = [start]
     remaining = {(c, r): weeks[c][r] for c in range(cols) for r in range(rows) if weeks[c][r] > 0}
+    remaining.pop(start, None)
 
     def safe_wrap(candidate: tuple[tuple[int, int], ...]) -> bool:
         trail = candidate
@@ -611,8 +612,7 @@ def build_snake_loop(weeks: list[list[int]], cols: int = GRID_COLS, rows: int = 
         for cell in route:
             body = (cell,) + body[:-1]
             path.append(cell)
-            if remaining.get(cell) == level:
-                remaining.pop(cell)
+            remaining.pop(cell, None)
 
     closing = route_to(start, set(), close=True)
     if closing:
@@ -621,8 +621,7 @@ def build_snake_loop(weeks: list[list[int]], cols: int = GRID_COLS, rows: int = 
 
     uneaten = {(c, r): weeks[c][r] for c in range(cols) for r in range(rows) if weeks[c][r] > 0}
     for cell in path:
-        if cell in uneaten and uneaten[cell] == min(uneaten.values()):
-            del uneaten[cell]
+        uneaten.pop(cell, None)
     cyclic = closing is not None and all(
         abs(path[i][0] - path[(i + 1) % len(path)][0])
         + abs(path[i][1] - path[(i + 1) % len(path)][1]) == 1
@@ -632,15 +631,13 @@ def build_snake_loop(weeks: list[list[int]], cols: int = GRID_COLS, rows: int = 
     if cyclic and not uneaten:
         return path
 
-    # A Hamiltonian cycle is a safe fallback for dense contribution grids.
-    # One lap per intensity guarantees that lower levels are consumed first.
+    # A single Hamiltonian lap is a safe fallback for dense contribution grids.
     cycle = [(0, r) for r in range(rows)]
     for c in range(1, cols):
         cycle.extend((c, r) for r in (range(rows - 1, 0, -1) if c % 2 else range(1, rows)))
     cycle.append((cols - 1, 0))
     cycle.extend((c, 0) for c in range(cols - 2, 0, -1))
-    levels = {weeks[c][r] for c in range(cols) for r in range(rows)} - {0}
-    return cycle * max(1, len(levels))
+    return cycle
 
 
 def render_bento_bottom_svg(
@@ -698,7 +695,7 @@ def render_bento_bottom_svg(
     eaten_at: dict[tuple[int, int], int] = {}
     uneaten = {(c, r): weeks[c][r] for c in range(GRID_COLS) for r in range(GRID_ROWS) if weeks[c][r] > 0}
     for step_idx, coord in enumerate(path):
-        if coord in uneaten and uneaten[coord] == min(uneaten.values()):
+        if coord in uneaten:
             eaten_at[coord] = step_idx
             del uneaten[coord]
 
