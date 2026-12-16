@@ -1,41 +1,47 @@
 <div align="center">
 
-<img src="assets/profile-banner.png" alt="Anime cyberpunk developer overlooking Ho Chi Minh City at night" width="100%" />
+<!-- Daily time-of-day rotating hero banner (Vietnam UTC+7) -->
+<p>
+  <a href="https://github.com/tuanha-98">
+    <img src="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/banners/banner-qionghua.webp" alt="Tuanha-98 profile banner" width="100%" />
+  </a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-top-dark.svg?v=202612161029" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-top-light.svg?v=202612161029" />
+    <img alt="Neofetch terminal and GitHub stats" src="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-top-dark.svg?v=202612161029" width="100%" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-bottom-dark.svg?v=202612161029" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-bottom-light.svg?v=202612161029" />
+    <img alt="Tech stack and contribution snake" src="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-bottom-dark.svg?v=202612161029" width="100%" />
+  </picture>
+</p>
 
-<br /><br />
+<!-- Quick links, colored to match the active theme -->
+<p>
+  <a href="https://github.com/tuanha-98"><img src="https://img.shields.io/badge/GitHub-tuanha--98-0F766E?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile" /></a>
+  <a href="https://github.com/tuanha-98/solcity"><img src="https://img.shields.io/badge/Project-solcity-0F766E?style=for-the-badge&logo=ethereum&logoColor=white" alt="solcity" /></a>
+  <a href="https://github.com/tuanha-98/evm-utilities"><img src="https://img.shields.io/badge/Project-evm--utilities-0F766E?style=for-the-badge&logo=ethereum&logoColor=white" alt="evm-utilities" /></a>
+  <a href="https://github.com/tuanha-98/curve-utils"><img src="https://img.shields.io/badge/Project-curve--utils-0F766E?style=for-the-badge&logo=go&logoColor=white" alt="curve-utils" /></a>
+</p>
 
-<img src="assets/terminal.svg" alt="About tuanha-98: Web3, smart contracts and developer tools" width="100%" />
+<!-- Organizations -->
+<p>
+  <a href="https://github.com/coin98"><img src="https://img.shields.io/badge/Org-coin98-6366f1?style=flat-square&logo=github&logoColor=white" alt="coin98" /></a>
+  <a href="https://github.com/agg-labs"><img src="https://img.shields.io/badge/Org-agg--labs-6366f1?style=flat-square&logo=github&logoColor=white" alt="agg-labs" /></a>
+</p>
 
-<img src="assets/stack.svg" alt="Tech stack and selected projects" width="100%" />
+<details>
+<summary><sub>✦ Preview all three daily rotating banner editions (Daylight · Twilight · Midnight · UTC+7)</sub></summary>
 
-<br />
+<br/>
 
-<a href="https://github.com/tuanha-98"><img alt="GitHub profile" src="https://img.shields.io/badge/GitHub-@tuanha--98-111827?style=for-the-badge&amp;logo=github&amp;logoColor=white" /></a>
-<a href="https://github.com/tuanha-98/solcity"><img alt="Explore solcity" src="https://img.shields.io/badge/Explore-solcity-0891b2?style=for-the-badge&amp;logo=github&amp;logoColor=white" /></a>
-<a href="https://github.com/tuanha-98/evm-utilities"><img alt="Explore evm-utilities" src="https://img.shields.io/badge/Explore-evm--utilities-d97706?style=for-the-badge&amp;logo=github&amp;logoColor=white" /></a>
+| Edition | Active Hours (Vietnam / UTC+7) | Preview |
+| :--- | :--- | :---: |
+| **Daylight** | `06:00 – 18:00` | <img src="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/banners/thumb-qionghua.webp" width="240" alt="Daylight Edition" /> |
+| **Twilight** | `18:00 – 22:00` | <img src="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/banners/thumb-zilan.webp" width="240" alt="Twilight Edition" /> |
+| **Midnight** | `22:00 – 06:00` | <img src="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/banners/thumb-xuanye.webp" width="240" alt="Midnight Edition" /> |
 
-### The numbers
-
-<a href="https://github.com/tuanha-98">
-  <img height="150" alt="GitHub stats for tuanha-98" src="https://github-stats-extended.vercel.app/api?username=tuanha-98&amp;show_icons=true&amp;theme=tokyonight&amp;hide_border=true" />
-</a>
-<a href="https://github.com/tuanha-98?tab=repositories">
-  <img height="150" alt="Most used languages for tuanha-98" src="https://github-stats-extended.vercel.app/api/top-langs/?username=tuanha-98&amp;layout=compact&amp;theme=tokyonight&amp;hide_border=true" />
-</a>
-
-### Meanwhile, in production...
-
-<a href="https://tenor.com/view/kobeni-kobeni-dance-csm-chainsaw-man-gif-20760143">
-  <img width="210" alt="Kobeni playing Dance Dance Revolution" src="https://media1.tenor.com/m/D9JZxg6oQEsAAAAd/kobeni-kobeni-dance.gif" />
-</a>
-<a href="https://tenor.com/view/jojo-anime-jojos-bizarre-adventure-golden-wind-dance-gif-18064080">
-  <img width="210" alt="JoJo characters doing the torture dance" src="https://media1.tenor.com/m/_f7tu2Ldkw0AAAAd/jojo-anime.gif" />
-</a>
-
-<br /><br />
-
-<a href="https://git-wrapped.com/2026/tuanha-98">
-  <img width="620" alt="@tuanha-98's GitHub Wrapped 2026" src="https://git-wrapped.com/api/github/wrapped-card?username=tuanha-98&amp;theme=0" />
-</a>
+</details>
 
 </div>

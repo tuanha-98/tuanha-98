@@ -1,0 +1,56 @@
+name: Update Bento Profile
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update_profile.py"
+      - ".github/workflows/update-profile.yml"
+      - "assets/banners/**"
+  schedule:
+    # Hourly so each Vietnam-time theme transition happens within 23 minutes.
+    - cron: "23 * * * *"
+  workflow_dispatch:
+    inputs:
+      theme_override:
+        description: "Optional manual theme override (auto = Vietnam time-of-day rotation)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - "auto"
+          - "qionghua"
+          - "zilan"
+          - "xuanye"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Render four-card Bento SVGs and README
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USERNAME: ${{ github.repository_owner }}
+          THEME_OVERRIDE: ${{ inputs.theme_override }}
+          FORCE_UPDATE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+        run: python3 scripts/update_profile.py
+
+      - name: Commit and push updated profile assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/bento-top-dark.svg assets/bento-top-light.svg assets/bento-bottom-dark.svg assets/bento-bottom-light.svg assets/.profile-state.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: rotate profile theme and sync live metrics"
+            git pull --rebase
+            git push
+          fi
