@@ -723,8 +723,51 @@ def render_bento_bottom_svg(
             eaten_at[coord] = step_idx
             del uneaten[coord]
 
+    # Keep the lock on the next uneaten contribution cell. A cell at step zero
+    # is already under the head when the loop starts, so target the next one.
+    upcoming_hits = sorted(
+        ((coord, step) for coord, step in eaten_at.items() if step > 0),
+        key=lambda item: item[1],
+    )
+    target_css = ""
+    target_svg = ""
+    if upcoming_hits:
+        first_c, first_r = upcoming_hits[0][0]
+        first_x = gx0 + first_c * pitch_x
+        first_y = gy0 + first_r * pitch_y
+        target_frames = [
+            f"0%{{transform:translate({first_x:.1f}px,{first_y:.1f}px);opacity:1}}"
+        ]
+        for hit_index, (_, step) in enumerate(upcoming_hits):
+            next_coord = upcoming_hits[min(hit_index + 1, len(upcoming_hits) - 1)][0]
+            next_x = gx0 + next_coord[0] * pitch_x
+            next_y = gy0 + next_coord[1] * pitch_y
+            opacity = 1 if hit_index + 1 < len(upcoming_hits) else 0
+            target_frames.append(
+                f"{step / n_steps * 100:.5f}%{{transform:translate({next_x:.1f}px,{next_y:.1f}px);opacity:{opacity}}}"
+            )
+        target_frames.append(
+            f"100%{{transform:translate({next_x:.1f}px,{next_y:.1f}px);opacity:0}}"
+        )
+        target_css = (
+            f".target-lock{{animation:targetTrack {duration_s}s steps(1,end) infinite;}}"
+            f"@keyframes targetTrack{{{''.join(target_frames)}}}"
+            ".target-pulse{animation:targetPulse .8s ease-in-out infinite alternate;}"
+            "@keyframes targetPulse{from{opacity:.58}to{opacity:1}}"
+        )
+        brackets = "M-2 6V-2H6 M18 -2H26V6 M26 18V26H18 M6 26H-2V18"
+        target_svg = (
+            '<g class="target-lock">'
+            '<g class="target-pulse">'
+            f'<path d="{brackets}" fill="none" stroke="#0b1020" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="{brackets}" fill="none" stroke="{p["gold"]}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>'
+            '</g></g>'
+        )
+
     eat_css_rules: list[str] = []
     cells_svg: list[str] = []
+    score_css_rules: list[str] = []
+    score_svg: list[str] = []
     empty_fill = grid_palette[0]
     for c in range(GRID_COLS):
         for r in range(GRID_ROWS):
@@ -746,6 +789,30 @@ def render_bento_bottom_svg(
                 eat_css_rules.append(
                     f".{cname}{{animation:k_{cname} {duration_s}s linear infinite;}}"
                     f"@keyframes k_{cname}{{{kf_body}}}"
+                )
+                score_name = f"score_{c}_{r}"
+                popup_start = (t_hit / 100.0) * duration_s
+                t_mid = min(99.98, (popup_start + 0.22) / duration_s * 100.0)
+                t_end = min(99.99, (popup_start + 0.72) / duration_s * 100.0)
+                hidden_frame = "opacity:0;transform:translateY(0px) scale(.65)"
+                frames = []
+                if step > 0:
+                    frames.append(f"0%,{max(0.0, t_hit - 0.005):.5f}%{{{hidden_frame}}}")
+                frames.extend([
+                    f"{t_hit:.5f}%{{opacity:1;transform:translateY(0px) scale(.8)}}",
+                    f"{t_mid:.5f}%{{opacity:1;transform:translateY(-8px) scale(1.12)}}",
+                    f"{t_end:.5f}%,100%{{opacity:0;transform:translateY(-23px) scale(1)}}",
+                ])
+                score_css_rules.append(
+                    f".{score_name}{{animation:pop_{score_name} {duration_s}s linear infinite;}}"
+                    f"@keyframes pop_{score_name}{{{''.join(frames)}}}"
+                )
+                score_svg.append(
+                    f'<g transform="translate({x + cell_w / 2:.1f},{y + cell_h / 2:.1f})">'
+                    f'<g class="{score_name}">'
+                    f'<path d="M-15 -10l-3 -3 M15 -10l3 -3 M-17 7l-3 2 M17 7l3 2" fill="none" stroke="{p["gold"]}" stroke-width="1.8" stroke-linecap="round"/>'
+                    f'<text x="0" y="4" text-anchor="middle" class="mono" font-size="14" font-weight="800" fill="{p["gold"]}" stroke="{p["card_bg"]}" stroke-width="2.8" paint-order="stroke fill">+1</text>'
+                    '</g></g>'
                 )
             cells_svg.append(
                 f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell_w}" height="{cell_h}" rx="5" fill="{fill}"{cls}/>'
@@ -804,6 +871,8 @@ def render_bento_bottom_svg(
       .pri {{ fill: {p["primary"]}; }}
       .sec {{ fill: {p["secondary"]}; }}
       {"".join(eat_css_rules)}
+      {target_css}
+      {"".join(score_css_rules)}
       {"".join(snake_css_rules)}
     </style>
   </defs>
@@ -820,7 +889,9 @@ def render_bento_bottom_svg(
   <text x="971" y="34" text-anchor="end" class="mono muted" font-size="11">Live · Last {GRID_COLS} Weeks</text>
 
   {"".join(cells_svg)}
+  {target_svg}
   {"".join(snake_svg)}
+  {"".join(score_svg)}
 
   <!-- Minimal Intensity Legend (Less -> More) -->
   <text x="464" y="316" class="mono muted" font-size="11">Less</text>
