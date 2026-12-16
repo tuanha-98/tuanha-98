@@ -55,8 +55,8 @@ THEMES: dict[str, dict[str, Any]] = {
             "pill_bg": "#112b30",
             "lang_colors": ["#2dd4bf", "#38bdf8", "#a7f3d0", "#94a3b8"],
             "grid": ["#162229", "#134e4a", "#0f766e", "#14b8a6", "#5eead4"],
-            "snake_body": "#2dd4bf",
-            "snake_head": "#38bdf8",
+            "snake_body": "#ff9f1c",
+            "snake_head": "#ff4d4f",
         },
         "light": {
             "term_bg": "#0b1a20",
@@ -82,8 +82,8 @@ THEMES: dict[str, dict[str, Any]] = {
             "pill_bg": "#dff6f2",
             "lang_colors": ["#0f766e", "#0284c7", "#14b8a6", "#64748b"],
             "grid": ["#e6f2f0", "#99f6e4", "#2dd4bf", "#0d9488", "#0f766e"],
-            "snake_body": "#14b8a6",
-            "snake_head": "#0284c7",
+            "snake_body": "#d97706",
+            "snake_head": "#dc2626",
         },
     },
     "zilan": {
@@ -109,8 +109,8 @@ THEMES: dict[str, dict[str, Any]] = {
             "pill_bg": "#271c42",
             "lang_colors": ["#c084fc", "#f472b6", "#fbbf24", "#94a3b8"],
             "grid": ["#1d1830", "#3b0764", "#6b21a8", "#a855f7", "#f472b6"],
-            "snake_body": "#c084fc",
-            "snake_head": "#fbbf24",
+            "snake_body": "#facc15",
+            "snake_head": "#fb923c",
         },
         "light": {
             "term_bg": "#150f26",
@@ -136,8 +136,8 @@ THEMES: dict[str, dict[str, Any]] = {
             "pill_bg": "#f3e8ff",
             "lang_colors": ["#7e22ce", "#db2777", "#d97706", "#64748b"],
             "grid": ["#f1e8fa", "#e9d5ff", "#c084fc", "#9333ea", "#db2777"],
-            "snake_body": "#a855f7",
-            "snake_head": "#d97706",
+            "snake_body": "#ca8a04",
+            "snake_head": "#ea580c",
         },
     },
     "xuanye": {
@@ -163,8 +163,8 @@ THEMES: dict[str, dict[str, Any]] = {
             "pill_bg": "#251c12",
             "lang_colors": ["#eab308", "#f87171", "#fb923c", "#94a3b8"],
             "grid": ["#19202e", "#451a03", "#9a3412", "#d97706", "#facc15"],
-            "snake_body": "#f59e0b",
-            "snake_head": "#ef4444",
+            "snake_body": "#22d3ee",
+            "snake_head": "#3b82f6",
         },
         "light": {
             "term_bg": "#0e1320",
@@ -190,8 +190,8 @@ THEMES: dict[str, dict[str, Any]] = {
             "pill_bg": "#fef3c7",
             "lang_colors": ["#b45309", "#be123c", "#d97706", "#64748b"],
             "grid": ["#f3efe6", "#fde68a", "#f59e0b", "#d97706", "#b91c1c"],
-            "snake_body": "#d97706",
-            "snake_head": "#991b1b",
+            "snake_body": "#0891b2",
+            "snake_head": "#1d4ed8",
         },
     },
 }
@@ -704,7 +704,6 @@ def render_bento_bottom_svg(
 
     eat_css_rules: list[str] = []
     cells_svg: list[str] = []
-    regrow_span = 34.0
     empty_fill = grid_palette[0]
     for c in range(GRID_COLS):
         for r in range(GRID_ROWS):
@@ -718,41 +717,11 @@ def render_bento_bottom_svg(
                 t_hit = (step / n_steps) * 100.0
                 cname = f"ce_{c}_{r}"
                 cls = f' class="{cname}"'
-                if t_hit + regrow_span <= 103.5:
-                    t_before = max(0.0, t_hit - 0.6)
-                    t_regrow_end = min(99.8, t_hit + regrow_span)
-                    t_regrow_start = max(t_hit + 1.0, t_regrow_end - 3.5)
-                    t_eat = min(t_hit + 0.6, t_regrow_start - 0.4)
-                    start_kf = (
-                        f"0%{{fill:{fill};}}"
-                        if t_before <= 0.1
-                        else f"0%,{t_before:.2f}%{{fill:{fill};}}"
-                    )
-                    end_kf = (
-                        f"100%{{fill:{fill};}}"
-                        if t_regrow_end >= 99.75
-                        else f"{t_regrow_end:.2f}%,100%{{fill:{fill};}}"
-                    )
-                    kf_body = (
-                        f"{start_kf}"
-                        f"{t_eat:.2f}%,{t_regrow_start:.2f}%{{fill:{empty_fill};}}"
-                        f"{end_kf}"
-                    )
-                else:
-                    t_wrap_end = min(t_hit - 3.0, (t_hit + regrow_span) - 100.0)
-                    t_wrap_start = max(0.0, t_wrap_end - 3.5)
-                    t_before = t_hit - 0.6
-                    t_eat = min(99.5, t_hit + 0.6)
-                    start_kf = (
-                        f"0%{{fill:{empty_fill};}}"
-                        if t_wrap_start <= 0.1
-                        else f"0%,{t_wrap_start:.2f}%{{fill:{empty_fill};}}"
-                    )
-                    kf_body = (
-                        f"{start_kf}"
-                        f"{t_wrap_end:.2f}%,{t_before:.2f}%{{fill:{fill};}}"
-                        f"{t_eat:.2f}%,100%{{fill:{empty_fill};}}"
-                    )
+                t_eat = min(99.99, t_hit + 0.05)
+                kf_body = (
+                    f"0%,{t_hit:.2f}%{{fill:{fill};}}"
+                    f"{t_eat:.2f}%,100%{{fill:{empty_fill};}}"
+                )
                 eat_css_rules.append(
                     f".{cname}{{animation:k_{cname} {duration_s}s linear infinite;}}"
                     f"@keyframes k_{cname}{{{kf_body}}}"
@@ -787,7 +756,7 @@ def render_bento_bottom_svg(
         if seg == 0:
             snake_svg.append(
                 f'<g class="s0" transform="translate({init_x:.1f},{init_y:.1f})">'
-                f'<rect x="0" y="0" width="{cell_w}" height="{cell_h}" rx="5.5" fill="{p["snake_head"]}"/>'
+                f'<rect x="0" y="0" width="{cell_w}" height="{cell_h}" rx="5.5" fill="{p["snake_head"]}" stroke="#0b1020" stroke-width="1.5"/>'
                 f'<circle cx="8.6" cy="7.2" r="2.0" fill="#ffffff"/>'
                 f'<circle cx="15.4" cy="7.2" r="2.0" fill="#ffffff"/>'
                 f'</g>'
@@ -796,11 +765,11 @@ def render_bento_bottom_svg(
             inset_x = inset_y = min(3.0, seg * 0.44)
             sw = cell_w - inset_x * 2
             sh = cell_h - inset_y * 2
-            opacity = max(0.38, 0.96 - seg * 0.09)
-            fill = p["snake_body"] if seg <= 3 else grid_palette[4]
+            opacity = max(0.68, 0.98 - seg * 0.05)
+            fill = p["snake_body"]
             snake_svg.append(
                 f'<g class="s{seg}" transform="translate({init_x:.1f},{init_y:.1f})">'
-                f'<rect x="{inset_x:.2f}" y="{inset_y:.2f}" width="{sw:.2f}" height="{sh:.2f}" rx="4.5" fill="{fill}" opacity="{opacity:.2f}"/>'
+                f'<rect x="{inset_x:.2f}" y="{inset_y:.2f}" width="{sw:.2f}" height="{sh:.2f}" rx="4.5" fill="{fill}" stroke="#0b1020" stroke-width="1.2" opacity="{opacity:.2f}"/>'
                 f'</g>'
             )
 
