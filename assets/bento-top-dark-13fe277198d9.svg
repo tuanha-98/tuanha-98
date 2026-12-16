@@ -86,7 +86,7 @@
   <!-- 2x2 Generous Stat Boxes (All 4 Numbers Restored with Luxury Spacing) -->
   <rect x="630" y="60" width="164" height="72" rx="10" fill="#0a1419" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
   <text x="646" y="83" class="sans muted" font-size="11.5">Contributions · 1Y</text>
-  <text x="646" y="117" class="mono fg" font-size="24" font-weight="700">1,091</text>
+  <text x="646" y="117" class="mono fg" font-size="24" font-weight="700">1,166</text>
 
   <rect x="806" y="60" width="164" height="72" rx="10" fill="#0a1419" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
   <text x="822" y="83" class="sans muted" font-size="11.5">Own repos</text>
