@@ -205,6 +205,10 @@ BENTO_SKILLS = [
     ("ethereum", "Ethereum"),
     ("docker", "Docker"),
     ("git", "Git"),
+    ("mongodb", "MongoDB"),
+    ("nodejs", "Node.js"),
+    ("subgraph", "Subgraph"),
+    ("grpc", "gRPC"),
 ]
 
 LEVEL_MAP = {
@@ -416,7 +420,24 @@ def render_bento_top_svg(
         f"{short_map.get(k, k)} {pct:.0f}%" for k, pct in langs[:3]
     ) or "Syncing…"
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="611" viewBox="0 0 1000 382" role="img" aria-label="Tuanha-98 Bento Terminal &amp; Profile">
+    # GitHub's daily contribution levels make a compact weekly activity trend.
+    activity = [sum(week) for week in stats["weeks"]]
+    peak_activity = max(1, *activity)
+    chart_x, chart_y, chart_w, chart_h = 630.0, 309.0, 340.0, 34.0
+    chart_points = [
+        (chart_x + i * chart_w / (len(activity) - 1),
+         chart_y + chart_h * (1 - value / peak_activity))
+        for i, value in enumerate(activity)
+    ]
+    chart_line = " ".join(f"{x:.1f},{y:.1f}" for x, y in chart_points)
+    chart_area = (
+        f"M{chart_x:.1f},{chart_y + chart_h:.1f} "
+        + " ".join(f"L{x:.1f},{y:.1f}" for x, y in chart_points)
+        + f" L{chart_x + chart_w:.1f},{chart_y + chart_h:.1f} Z"
+    )
+    last_x, last_y = chart_points[-1]
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="611" viewBox="0 0 1000 382" role="img" aria-label="Tuanha-98 Terminal, Profile Stats and Weekly Activity Chart">
   <defs>
     <clipPath id="langBarClip">
       <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5"/>
@@ -425,6 +446,10 @@ def render_bento_top_svg(
       <stop offset="0%" stop-color="{t_gold}" stop-opacity="0.9"/>
       <stop offset="55%" stop-color="{t_pri}" stop-opacity="0.7"/>
       <stop offset="100%" stop-color="{t_sec}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="activityFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{p["primary"]}" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="{p["primary"]}" stop-opacity="0"/>
     </linearGradient>
     <style>
       .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", monospace; }}
@@ -526,17 +551,16 @@ def render_bento_top_svg(
     {"".join(seg_svg)}
   </g>
 
-  <!-- Subtle Bottom Divider & Clean Meta Pills -->
-  <line x1="630" y1="302" x2="970" y2="302" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
-
-  <rect x="630" y="319" width="132" height="29" rx="8" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
-  <text x="696" y="338" text-anchor="middle" class="mono fg" font-size="11.5">@tuanha-98</text>
-
-  <rect x="772" y="319" width="94" height="29" rx="8" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
-  <text x="819" y="338" text-anchor="middle" class="mono fg" font-size="11.5">EVM · DeFi</text>
-
-  <rect x="876" y="319" width="94" height="29" rx="8" fill="{p["pill_bg"]}" stroke="{p["card_border"]}" stroke-opacity="0.30" stroke-width="1"/>
-  <text x="923" y="338" text-anchor="middle" class="mono pri" font-size="11.5" font-weight="600">✦ Active</text>
+  <!-- Weekly contribution intensity trend -->
+  <line x1="630" y1="280" x2="970" y2="280" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
+  <text x="630" y="297" class="sans muted" font-size="11.5">Weekly activity</text>
+  <text x="970" y="297" text-anchor="end" class="mono muted" font-size="10.5">Last 16 weeks</text>
+  <line x1="630" y1="{chart_y + chart_h:.1f}" x2="970" y2="{chart_y + chart_h:.1f}" stroke="{p["divider"]}" stroke-opacity="0.22" stroke-width="1"/>
+  <path d="{chart_area}" fill="url(#activityFill)"/>
+  <polyline points="{chart_line}" fill="none" stroke="{p["primary"]}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="3.2" fill="{p["primary"]}" stroke="{p["card_bg"]}" stroke-width="1.3"/>
+  <text x="630" y="357" class="mono muted" font-size="9.5">Older</text>
+  <text x="970" y="357" text-anchor="end" class="mono muted" font-size="9.5">Recent</text>
   </g>
 </svg>
 '''
@@ -681,12 +705,12 @@ def render_bento_bottom_svg(
             f'<text x="{tx + 42}" y="{ty + 71}" text-anchor="middle" class="sans muted" font-size="11">{html.escape(label)}</text>'
         )
 
-    gx0 = 531.0
-    gy0 = 56.0
-    pitch_x = 23.5
-    pitch_y = 23.5
-    cell_w = 20.0
-    cell_h = 20.0
+    gx0 = 485.0
+    gy0 = 76.0
+    pitch_x = 29.2
+    pitch_y = 29.2
+    cell_w = 24.0
+    cell_h = 24.0
 
     path = build_snake_loop(weeks, GRID_COLS, GRID_ROWS)
     n_steps = max(1, len(path))
@@ -770,7 +794,7 @@ def render_bento_bottom_svg(
                 f'</g>'
             )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="435" viewBox="0 0 1000 272" role="img" aria-label="Tuanha-98 Tech Stack &amp; Animated Contribution Snake Bento">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="579" viewBox="0 0 1000 362" role="img" aria-label="Tuanha-98 Tech Stack &amp; Animated Contribution Snake Bento">
   <defs>
     <style>
       .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", monospace; }}
@@ -786,12 +810,12 @@ def render_bento_bottom_svg(
 
   <g transform="translate(0, 12)">
   <!-- ==================== LEFT BENTO CARD: TECH STACK (x=1..415) ==================== -->
-  <rect x="1" y="1" width="414" height="258" rx="13" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-opacity="{p["card_border_op"]}" stroke-width="1"/>
+  <rect x="1" y="1" width="414" height="348" rx="13" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-opacity="{p["card_border_op"]}" stroke-width="1"/>
   <text x="24" y="34" class="sans pri" font-size="13" font-weight="700">&#10022; TECH STACK</text>
   {"".join(tiles_svg)}
 
   <!-- ==================== RIGHT BENTO CARD: CONTRIBUTION SNAKE (x=433..999) ==================== -->
-  <rect x="433" y="1" width="566" height="258" rx="13" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-opacity="{p["card_border_op"]}" stroke-width="1"/>
+  <rect x="433" y="1" width="566" height="348" rx="13" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-opacity="{p["card_border_op"]}" stroke-width="1"/>
   <text x="464" y="34" class="sans sec" font-size="13" font-weight="700">&#10022; CONTRIBUTION SNAKE</text>
   <text x="971" y="34" text-anchor="end" class="mono muted" font-size="11">Live · Last {GRID_COLS} Weeks</text>
 
@@ -799,14 +823,14 @@ def render_bento_bottom_svg(
   {"".join(snake_svg)}
 
   <!-- Minimal Intensity Legend (Less -> More) -->
-  <text x="464" y="238" class="mono muted" font-size="11">Less</text>
-  <rect x="498" y="228" width="11" height="11" rx="2.5" fill="{grid_palette[0]}"/>
-  <rect x="513" y="228" width="11" height="11" rx="2.5" fill="{grid_palette[1]}"/>
-  <rect x="528" y="228" width="11" height="11" rx="2.5" fill="{grid_palette[2]}"/>
-  <rect x="543" y="228" width="11" height="11" rx="2.5" fill="{grid_palette[3]}"/>
-  <rect x="558" y="228" width="11" height="11" rx="2.5" fill="{grid_palette[4]}"/>
-  <text x="576" y="238" class="mono muted" font-size="11">More</text>
-  <text x="971" y="238" text-anchor="end" class="mono pri" font-size="11">Synced {sync_stamp}</text>
+  <text x="464" y="316" class="mono muted" font-size="11">Less</text>
+  <rect x="498" y="306" width="11" height="11" rx="2.5" fill="{grid_palette[0]}"/>
+  <rect x="513" y="306" width="11" height="11" rx="2.5" fill="{grid_palette[1]}"/>
+  <rect x="528" y="306" width="11" height="11" rx="2.5" fill="{grid_palette[2]}"/>
+  <rect x="543" y="306" width="11" height="11" rx="2.5" fill="{grid_palette[3]}"/>
+  <rect x="558" y="306" width="11" height="11" rx="2.5" fill="{grid_palette[4]}"/>
+  <text x="576" y="316" class="mono muted" font-size="11">More</text>
+  <text x="971" y="316" text-anchor="end" class="mono pri" font-size="11">Synced {sync_stamp}</text>
   </g>
 </svg>
 '''
@@ -821,7 +845,7 @@ def render_readme(theme: dict[str, Any], filenames: dict[str, str]) -> str:
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="{raw_base}/{filenames['top-dark']}" />
     <source media="(prefers-color-scheme: light)" srcset="{raw_base}/{filenames['top-light']}" />
-    <img alt="Neofetch terminal and GitHub stats" src="{raw_base}/{filenames['top-dark']}" width="100%" />
+    <img alt="Terminal, GitHub stats, and weekly activity chart" src="{raw_base}/{filenames['top-dark']}" width="100%" />
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="{raw_base}/{filenames['bottom-dark']}" />

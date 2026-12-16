@@ -2,14 +2,14 @@
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-top-dark-13fe277198d9.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-top-light-d6a017faac39.svg" />
-    <img alt="Neofetch terminal and GitHub stats" src="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-top-dark-13fe277198d9.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-top-dark-938780aa0982.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-top-light-a218902783f4.svg" />
+    <img alt="Terminal, GitHub stats, and weekly activity chart" src="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-top-dark-938780aa0982.svg" width="100%" />
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-bottom-dark-15378e96a007.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-bottom-light-92ef80bc5afb.svg" />
-    <img alt="Tech stack and contribution snake" src="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-bottom-dark-15378e96a007.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-bottom-dark-974c79087d2f.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-bottom-light-02d43ec407f6.svg" />
+    <img alt="Tech stack and contribution snake" src="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-bottom-dark-974c79087d2f.svg" width="100%" />
   </picture>
 </p>
 
