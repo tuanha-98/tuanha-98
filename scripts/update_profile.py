@@ -795,9 +795,7 @@ def render_bento_bottom_svg(
 
 
 def render_readme(theme: dict[str, Any], filenames: dict[str, str]) -> str:
-    badge = theme["badge_hex"]
     raw_base = f"https://raw.githubusercontent.com/{USERNAME}/{USERNAME}/main/assets"
-    profile = f"https://github.com/{USERNAME}"
 
     return f'''<div align="center">
 
@@ -812,19 +810,6 @@ def render_readme(theme: dict[str, Any], filenames: dict[str, str]) -> str:
     <source media="(prefers-color-scheme: light)" srcset="{raw_base}/{filenames['bottom-light']}" />
     <img alt="Tech stack and contribution snake" src="{raw_base}/{filenames['bottom-dark']}" width="100%" />
   </picture>
-</p>
-
-<!-- Uniform badges with theme-matched color and a dark label -->
-<p>
-  <a href="{profile}"><img src="https://img.shields.io/badge/GitHub-tuanha--98-{badge}?style=for-the-badge&labelColor=1F2937&logo=github&logoColor=white" alt="GitHub profile" /></a>&nbsp;
-  <a href="{profile}/solcity"><img src="https://img.shields.io/badge/Project-solcity-{badge}?style=for-the-badge&labelColor=1F2937&logo=ethereum&logoColor=white" alt="solcity" /></a>&nbsp;
-  <a href="{profile}/evm-utilities"><img src="https://img.shields.io/badge/Project-evm--utilities-{badge}?style=for-the-badge&labelColor=1F2937&logo=ethereum&logoColor=white" alt="evm-utilities" /></a>&nbsp;
-  <a href="{profile}/curve-utils"><img src="https://img.shields.io/badge/Project-curve--utils-{badge}?style=for-the-badge&labelColor=1F2937&logo=go&logoColor=white" alt="curve-utils" /></a>
-</p>
-
-<p>
-  <a href="https://github.com/coin98"><img src="https://img.shields.io/badge/Org-coin98-{badge}?style=for-the-badge&labelColor=1F2937&logo=github&logoColor=white" alt="coin98" /></a>&nbsp;
-  <a href="https://github.com/agg-labs"><img src="https://img.shields.io/badge/Org-agg--labs-{badge}?style=for-the-badge&labelColor=1F2937&logo=github&logoColor=white" alt="agg-labs" /></a>
 </p>
 
 </div>
