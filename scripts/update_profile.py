@@ -476,7 +476,7 @@ def render_bento_top_svg(
     <tspan class="tmuted"> --user tuanha-98</tspan>
   </text>
 
-  <text x="28" y="102" class="mono tgold" font-size="13.5" font-weight="700">Tuanha-98 // Web3, Smart Contracts &amp; Developer Tools</text>
+  <text x="28" y="102" class="mono tgold" font-size="13.5" font-weight="700">tuanha-98 // Blockchain &amp; Backend Engineer</text>
   <rect x="28" y="113" width="532" height="1.2" fill="url(#termLine)"/>
 
   <text x="28" y="144" class="mono tpri" font-size="13" font-weight="600">Focus</text>
