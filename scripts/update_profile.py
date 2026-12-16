@@ -16,6 +16,7 @@ from __future__ import annotations
 import base64
 import datetime as dt
 import hashlib
+import heapq
 import html
 import json
 import os
@@ -364,18 +365,6 @@ def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
         return fallback
 
 
-def compute_rank(contributions: int | None) -> str:
-    if contributions is None:
-        return "LIVE STATS"
-    if contributions >= 1000:
-        return "RANK S+"
-    if contributions >= 500:
-        return "RANK S"
-    if contributions >= 250:
-        return "RANK A+"
-    return "RANK A"
-
-
 def render_bento_top_svg(
     theme: dict[str, Any],
     mode: str,
@@ -387,7 +376,6 @@ def render_bento_top_svg(
     swatches = theme["swatches"]
     langs = stats["languages"]
     lang_colors = p["lang_colors"]
-    rank = compute_rank(stats["contributions"])
     stat_value = lambda key: f"{stats[key]:,}" if stats[key] is not None else "—"
     tenure_value = f"{stats['years']}+ yrs" if stats["years"] is not None else "—"
 
@@ -504,17 +492,14 @@ def render_bento_top_svg(
 
   <text x="28" y="342" class="mono" font-size="13">
     <tspan class="tsec" font-weight="700">&#10095;</tspan>
-    <tspan class="tmuted"> ls ~/projects/ </tspan>
-    <tspan class="tpri">solcity/ evm-utilities/ curve-utils/</tspan>
+    <tspan class="tmuted"> ls ~/projects/</tspan>
   </text>
-  <rect x="504" y="329" width="8" height="15.5" rx="1.5" fill="{t_pri}" class="cursor"/>
+  <rect x="166" y="329" width="8" height="15.5" rx="1.5" fill="{t_pri}" class="cursor"/>
 
   <!-- ==================== RIGHT BENTO CARD: 4-STAT PROFILE (x=603..999, h=368) ==================== -->
   <rect x="603" y="1" width="396" height="368" rx="13" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-opacity="{p["card_border_op"]}" stroke-width="1"/>
 
   <text x="630" y="36" class="sans pri" font-size="13.5" font-weight="700">&#10022; PROFILE</text>
-  <rect x="898" y="19" width="72" height="24" rx="12" fill="{p["pill_bg"]}" stroke="{p["card_border"]}" stroke-opacity="0.30" stroke-width="1"/>
-  <text x="934" y="35" text-anchor="middle" class="mono sec" font-size="11.5" font-weight="700">{rank}</text>
 
   <!-- 2x2 Generous Stat Boxes (All 4 Numbers Restored with Luxury Spacing) -->
   <rect x="630" y="60" width="164" height="72" rx="10" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
@@ -558,45 +543,104 @@ def render_bento_top_svg(
 
 
 def build_snake_loop(weeks: list[list[int]], cols: int = GRID_COLS, rows: int = GRID_ROWS) -> list[tuple[int, int]]:
-    """Build a brisk closed orthogonal path centered around active contribution columns."""
-    active_cols = [c for c in range(cols) if any(weeks[c][r] > 0 for r in range(rows))]
-    start_c = max(0, min(active_cols) - 1) if active_cols else 1
+    """Plan a cyclic game-safe route, visiting low-intensity cells before high ones."""
+    start = (0, 0)
+    body = tuple((0, r) for r in range(7))
+    path = [start]
+    remaining = {(c, r): weeks[c][r] for c in range(cols) for r in range(rows) if weeks[c][r] > 0}
 
-    waypoints: list[tuple[int, int]] = [(start_c, 2)]
-    by_col: dict[int, list[int]] = {}
-    for c in range(cols):
-        for r in range(rows):
-            if weeks[c][r] > 0:
-                by_col.setdefault(c, []).append(r)
+    def safe_wrap(candidate: tuple[tuple[int, int], ...]) -> bool:
+        trail = candidate
+        for next_cell in path[1:7]:
+            if next_cell in trail[:-1]:
+                return False
+            trail = (next_cell,) + trail[:-1]
+        return True
 
-    if by_col:
-        flip = False
-        for c in sorted(by_col.keys()):
-            rs = sorted(by_col[c], reverse=flip)
-            chosen = rs if len(rs) <= 2 else [rs[0], rs[-1]]
-            for r in chosen:
-                waypoints.append((c, r))
-            flip = not flip
-        last_c = max(by_col.keys())
-        waypoints.append((last_c, 0))
-        waypoints.append((start_c, 0))
-        waypoints.append((start_c, 2))
-    else:
-        waypoints.extend([(5, 2), (10, 4), (14, 1), (14, 5), (4, 5), (start_c, 2)])
+    def route_to(target: tuple[int, int], forbidden: set[tuple[int, int]], close: bool = False) -> list[tuple[int, int]] | None:
+        queue = [(0, 0, body)]
+        best = {body: 0}
+        previous: dict[tuple[tuple[int, int], ...], tuple[tuple[int, int], ...]] = {}
+        serial = 0
+        while queue and len(best) < 80000:
+            _, dist, state = heapq.heappop(queue)
+            if dist != best[state]:
+                continue
+            head = state[0]
+            if dist and head == target and (not close or safe_wrap(state)):
+                steps = []
+                while state != body:
+                    steps.append(state[0])
+                    state = previous[state]
+                return steps[::-1]
+            for dc, dr in ((1, 0), (0, 1), (-1, 0), (0, -1)):
+                nxt = (head[0] + dc, head[1] + dr)
+                if not (0 <= nxt[0] < cols and 0 <= nxt[1] < rows):
+                    continue
+                if nxt in state[:-1] or nxt in forbidden:
+                    continue
+                new_state = (nxt,) + state[:-1]
+                new_dist = dist + 1
+                if new_dist >= best.get(new_state, 10**9):
+                    continue
+                best[new_state] = new_dist
+                previous[new_state] = state
+                serial += 1
+                heuristic = abs(nxt[0] - target[0]) + abs(nxt[1] - target[1])
+                heapq.heappush(queue, (new_dist + heuristic, new_dist, new_state))
+        return None
 
-    path: list[tuple[int, int]] = [waypoints[0]]
-    for tc, tr in waypoints[1:]:
-        cc, cr = path[-1]
-        while cc != tc:
-            cc += 1 if tc > cc else -1
-            path.append((cc, cr))
-        while cr != tr:
-            cr += 1 if tr > cr else -1
-            path.append((cc, cr))
+    while remaining:
+        level = min(remaining.values())
+        targets = sorted((cell for cell, value in remaining.items() if value == level),
+                         key=lambda cell: abs(cell[0] - body[0][0]) + abs(cell[1] - body[0][1]))
+        blocked = {cell for cell, value in remaining.items() if value > level}
+        route = None
+        for target in targets:
+            route = route_to(target, blocked)
+            if route is not None:
+                break
+        if route is None:
+            # Sparse contribution cells can occasionally seal off a lower level.
+            for target in targets:
+                route = route_to(target, set())
+                if route is not None:
+                    break
+        if route is None:
+            break
+        for cell in route:
+            body = (cell,) + body[:-1]
+            path.append(cell)
+            if remaining.get(cell) == level:
+                remaining.pop(cell)
 
-    if len(path) > 1 and path[-1] == path[0]:
-        path.pop()
-    return path
+    closing = route_to(start, set(), close=True)
+    if closing:
+        path.extend(closing)
+        path.pop()  # Last step returns to the first frame of the loop.
+
+    uneaten = {(c, r): weeks[c][r] for c in range(cols) for r in range(rows) if weeks[c][r] > 0}
+    for cell in path:
+        if cell in uneaten and uneaten[cell] == min(uneaten.values()):
+            del uneaten[cell]
+    cyclic = closing is not None and all(
+        abs(path[i][0] - path[(i + 1) % len(path)][0])
+        + abs(path[i][1] - path[(i + 1) % len(path)][1]) == 1
+        and len({path[(i - j) % len(path)] for j in range(7)}) == 7
+        for i in range(len(path))
+    )
+    if cyclic and not uneaten:
+        return path
+
+    # A Hamiltonian cycle is a safe fallback for dense contribution grids.
+    # One lap per intensity guarantees that lower levels are consumed first.
+    cycle = [(0, r) for r in range(rows)]
+    for c in range(1, cols):
+        cycle.extend((c, r) for r in (range(rows - 1, 0, -1) if c % 2 else range(1, rows)))
+    cycle.append((cols - 1, 0))
+    cycle.extend((c, 0) for c in range(cols - 2, 0, -1))
+    levels = {weeks[c][r] for c in range(cols) for r in range(rows)} - {0}
+    return cycle * max(1, len(levels))
 
 
 def render_bento_bottom_svg(
@@ -605,7 +649,7 @@ def render_bento_bottom_svg(
     stats: dict[str, Any],
     now_vn: dt.datetime,
 ) -> str:
-    """Render Row 2: Two glassy hairline Bento cards (Official Devicons + 16-week Live Snake)."""
+    """Render the tech stack and a 16-week contribution snake."""
     p = theme[mode]
     grid_palette = p["grid"]
     weeks = stats["weeks"]
@@ -614,7 +658,7 @@ def render_bento_bottom_svg(
     icons_dir = ROOT / "assets" / "icons"
     icon_sizes = {
         "go": 54,
-        "cloudflare": 44,
+        "foundry": 44,
     }
     tiles_svg = []
     for idx, (slug, label) in enumerate(BENTO_SKILLS):
@@ -622,13 +666,20 @@ def render_bento_bottom_svg(
         row = idx // 4
         tx = 24 + col * 94
         ty = 56 + row * 94
-        svg_bytes = (icons_dir / f"{slug}.svg").read_bytes()
-        b64_uri = "data:image/svg+xml;base64," + base64.b64encode(svg_bytes).decode("ascii")
+        extension = "png" if slug == "foundry" else "svg"
+        icon_bytes = (icons_dir / f"{slug}.{extension}").read_bytes()
+        mime = "image/png" if extension == "png" else "image/svg+xml"
+        b64_uri = f"data:{mime};base64," + base64.b64encode(icon_bytes).decode("ascii")
         isz = icon_sizes.get(slug, 38)
         ix = tx + (84 - isz) / 2.0
         iy = ty + 32.0 - isz / 2.0
+        icon_backing = (
+            f'<rect x="{ix - 2:.1f}" y="{iy - 2:.1f}" width="{isz + 4}" height="{isz + 4}" rx="8" fill="#ffffff"/>'
+            if slug in {"solidity", "rust", "foundry"} else ""
+        )
         tiles_svg.append(
             f'<rect x="{tx}" y="{ty}" width="84" height="84" rx="11" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>'
+            f'{icon_backing}'
             f'<image href="{b64_uri}" x="{ix:.1f}" y="{iy:.1f}" width="{isz}" height="{isz}"/>'
             f'<text x="{tx + 42}" y="{ty + 71}" text-anchor="middle" class="sans muted" font-size="11">{html.escape(label)}</text>'
         )
@@ -645,9 +696,11 @@ def render_bento_bottom_svg(
     duration_s = max(10.0, round(n_steps * 0.17, 1))
 
     eaten_at: dict[tuple[int, int], int] = {}
+    uneaten = {(c, r): weeks[c][r] for c in range(GRID_COLS) for r in range(GRID_ROWS) if weeks[c][r] > 0}
     for step_idx, coord in enumerate(path):
-        if coord not in eaten_at:
+        if coord in uneaten and uneaten[coord] == min(uneaten.values()):
             eaten_at[coord] = step_idx
+            del uneaten[coord]
 
     eat_css_rules: list[str] = []
     cells_svg: list[str] = []
@@ -729,7 +782,7 @@ def render_bento_bottom_svg(
         init_x = gx0 + init_c * pitch_x
         init_y = gy0 + init_r * pitch_y
         snake_css_rules.append(
-            f".s{seg}{{animation:snakeMove {duration_s}s linear {delay:.3f}s infinite;}}"
+            f".s{seg}{{animation:snakeMove {duration_s}s steps(1, end) {delay:.3f}s infinite;}}"
         )
         if seg == 0:
             snake_svg.append(

@@ -74,17 +74,14 @@
 
   <text x="28" y="342" class="mono" font-size="13">
     <tspan class="tsec" font-weight="700">&#10095;</tspan>
-    <tspan class="tmuted"> ls ~/projects/ </tspan>
-    <tspan class="tpri">solcity/ evm-utilities/ curve-utils/</tspan>
+    <tspan class="tmuted"> ls ~/projects/</tspan>
   </text>
-  <rect x="504" y="329" width="8" height="15.5" rx="1.5" fill="#2dd4bf" class="cursor"/>
+  <rect x="166" y="329" width="8" height="15.5" rx="1.5" fill="#2dd4bf" class="cursor"/>
 
   <!-- ==================== RIGHT BENTO CARD: 4-STAT PROFILE (x=603..999, h=368) ==================== -->
   <rect x="603" y="1" width="396" height="368" rx="13" fill="#f5fdfc" stroke="#0f766e" stroke-opacity="0.22" stroke-width="1"/>
 
   <text x="630" y="36" class="sans pri" font-size="13.5" font-weight="700">&#10022; PROFILE</text>
-  <rect x="898" y="19" width="72" height="24" rx="12" fill="#dff6f2" stroke="#0f766e" stroke-opacity="0.30" stroke-width="1"/>
-  <text x="934" y="35" text-anchor="middle" class="mono sec" font-size="11.5" font-weight="700">RANK S+</text>
 
   <!-- 2x2 Generous Stat Boxes (All 4 Numbers Restored with Luxury Spacing) -->
   <rect x="630" y="60" width="164" height="72" rx="10" fill="#ffffff" stroke="#0f766e" stroke-opacity="0.15" stroke-width="1"/>
