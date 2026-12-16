@@ -684,16 +684,16 @@ def render_bento_bottom_svg(
             f'<text x="{tx + 42}" y="{ty + 71}" text-anchor="middle" class="sans muted" font-size="11">{html.escape(label)}</text>'
         )
 
-    gx0 = 464.0
+    gx0 = 531.0
     gy0 = 56.0
-    pitch_x = 32.2
+    pitch_x = 23.5
     pitch_y = 23.5
     cell_w = 20.0
     cell_h = 20.0
 
     path = build_snake_loop(weeks, GRID_COLS, GRID_ROWS)
     n_steps = max(1, len(path))
-    duration_s = max(10.0, round(n_steps * 0.17, 1))
+    duration_s = max(10.0, round(n_steps * 0.24, 2))
 
     eaten_at: dict[tuple[int, int], int] = {}
     uneaten = {(c, r): weeks[c][r] for c in range(GRID_COLS) for r in range(GRID_ROWS) if weeks[c][r] > 0}
@@ -739,7 +739,7 @@ def render_bento_bottom_svg(
         pct = (i / n_steps) * 100.0
         tx = gx0 + c * pitch_x
         ty = gy0 + r * pitch_y
-        kf_frames.append(f"{pct:.2f}%{{transform:translate({tx:.1f}px,{ty:.1f}px)}}")
+        kf_frames.append(f"{pct:.5f}%{{transform:translate({tx:.1f}px,{ty:.1f}px)}}")
     c0, r0 = path[0]
     kf_frames.append(f"100%{{transform:translate({gx0 + c0 * pitch_x:.1f}px,{gy0 + r0 * pitch_y:.1f}px)}}")
     snake_css_rules.append(f"@keyframes snakeMove{{{''.join(kf_frames)}}}")
@@ -751,7 +751,7 @@ def render_bento_bottom_svg(
         init_x = gx0 + init_c * pitch_x
         init_y = gy0 + init_r * pitch_y
         snake_css_rules.append(
-            f".s{seg}{{animation:snakeMove {duration_s}s steps(1, end) {delay:.3f}s infinite;}}"
+            f".s{seg}{{animation:snakeMove {duration_s}s linear {delay:.5f}s infinite;}}"
         )
         if seg == 0:
             snake_svg.append(
