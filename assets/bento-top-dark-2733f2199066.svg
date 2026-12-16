@@ -11,11 +11,11 @@
     <style>
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", monospace; }
       .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
-      .fg { fill: #0f292e; }
-      .muted { fill: #527176; }
-      .pri { fill: #0f766e; }
-      .sec { fill: #0284c7; }
-      .tfg { fill: #e6f6f3; }
+      .fg { fill: #ecfeff; }
+      .muted { fill: #8eb2b8; }
+      .pri { fill: #2dd4bf; }
+      .sec { fill: #7dd3fc; }
+      .tfg { fill: #ecfeff; }
       .tmuted { fill: #8eb2b8; }
       .tpri { fill: #2dd4bf; }
       .tsec { fill: #7dd3fc; }
@@ -30,8 +30,8 @@
 
   <g transform="translate(0, 12)">
   <!-- ==================== LEFT BENTO CARD: TALLER NEOFETCH TERMINAL (x=1..585, h=368) ==================== -->
-  <rect x="1" y="1" width="584" height="368" rx="13" fill="#0b1a20" stroke="#0f766e" stroke-opacity="0.40" stroke-width="1"/>
-  <path d="M14 1.5 H572 A12.5 12.5 0 0 1 584.5 14 V42 H1.5 V14 A12.5 12.5 0 0 1 14 1.5 Z" fill="#10232b"/>
+  <rect x="1" y="1" width="584" height="368" rx="13" fill="#09151a" stroke="#2dd4bf" stroke-opacity="0.34" stroke-width="1"/>
+  <path d="M14 1.5 H572 A12.5 12.5 0 0 1 584.5 14 V42 H1.5 V14 A12.5 12.5 0 0 1 14 1.5 Z" fill="#0d1f26"/>
   <line x1="1" y1="42" x2="585" y2="42" stroke="#94a3b8" stroke-opacity="0.14" stroke-width="1"/>
 
   <circle cx="24" cy="22" r="5.5" fill="#fb7185"/>
@@ -79,45 +79,45 @@
   <rect x="166" y="329" width="8" height="15.5" rx="1.5" fill="#2dd4bf" class="cursor"/>
 
   <!-- ==================== RIGHT BENTO CARD: 4-STAT PROFILE (x=603..999, h=368) ==================== -->
-  <rect x="603" y="1" width="396" height="368" rx="13" fill="#f5fdfc" stroke="#0f766e" stroke-opacity="0.22" stroke-width="1"/>
+  <rect x="603" y="1" width="396" height="368" rx="13" fill="#0f1c22" stroke="#2dd4bf" stroke-opacity="0.24" stroke-width="1"/>
 
   <text x="630" y="36" class="sans pri" font-size="13.5" font-weight="700">&#10022; PROFILE</text>
 
   <!-- 2x2 Generous Stat Boxes (All 4 Numbers Restored with Luxury Spacing) -->
-  <rect x="630" y="60" width="164" height="72" rx="10" fill="#ffffff" stroke="#0f766e" stroke-opacity="0.15" stroke-width="1"/>
+  <rect x="630" y="60" width="164" height="72" rx="10" fill="#0a1419" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
   <text x="646" y="83" class="sans muted" font-size="11.5">Contributions · 1Y</text>
-  <text x="646" y="117" class="mono fg" font-size="24" font-weight="700">1,087</text>
+  <text x="646" y="117" class="mono fg" font-size="24" font-weight="700">1,088</text>
 
-  <rect x="806" y="60" width="164" height="72" rx="10" fill="#ffffff" stroke="#0f766e" stroke-opacity="0.15" stroke-width="1"/>
+  <rect x="806" y="60" width="164" height="72" rx="10" fill="#0a1419" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
   <text x="822" y="83" class="sans muted" font-size="11.5">Own repos</text>
   <text x="822" y="117" class="mono fg" font-size="24" font-weight="700">7</text>
 
-  <rect x="630" y="144" width="164" height="72" rx="10" fill="#ffffff" stroke="#0f766e" stroke-opacity="0.15" stroke-width="1"/>
+  <rect x="630" y="144" width="164" height="72" rx="10" fill="#0a1419" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
   <text x="646" y="167" class="sans muted" font-size="11.5">PRs · 1Y</text>
   <text x="646" y="201" class="mono fg" font-size="24" font-weight="700">2</text>
 
-  <rect x="806" y="144" width="164" height="72" rx="10" fill="#ffffff" stroke="#0f766e" stroke-opacity="0.15" stroke-width="1"/>
+  <rect x="806" y="144" width="164" height="72" rx="10" fill="#0a1419" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
   <text x="822" y="167" class="sans muted" font-size="11.5">On GitHub</text>
   <text x="822" y="201" class="mono pri" font-size="24" font-weight="700">2+ yrs</text>
 
   <!-- Clean Single-Line Language Bar -->
   <text x="630" y="246" class="sans muted" font-size="12">Top languages</text>
   <text x="970" y="246" text-anchor="end" class="mono pri" font-size="11.5" font-weight="600">TS 47% · Solidity 41% · Go 11%</text>
-  <rect x="630" y="258" width="340" height="10" rx="5" fill="#0f766e" fill-opacity="0.22"/>
+  <rect x="630" y="258" width="340" height="10" rx="5" fill="#94a3b8" fill-opacity="0.22"/>
   <g clip-path="url(#langBarClip)">
-    <rect x="630.0" y="258" width="158.8" height="10" fill="#0f766e"/><rect x="788.8" y="258" width="140.1" height="10" fill="#0284c7"/><rect x="928.9" y="258" width="38.1" height="10" fill="#14b8a6"/><rect x="966.9" y="258" width="3.1" height="10" fill="#64748b"/>
+    <rect x="630.0" y="258" width="158.8" height="10" fill="#2dd4bf"/><rect x="788.8" y="258" width="140.1" height="10" fill="#38bdf8"/><rect x="928.9" y="258" width="38.1" height="10" fill="#a7f3d0"/><rect x="966.9" y="258" width="3.1" height="10" fill="#94a3b8"/>
   </g>
 
   <!-- Subtle Bottom Divider & Clean Meta Pills -->
-  <line x1="630" y1="302" x2="970" y2="302" stroke="#0f766e" stroke-opacity="0.15" stroke-width="1"/>
+  <line x1="630" y1="302" x2="970" y2="302" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
 
-  <rect x="630" y="319" width="132" height="29" rx="8" fill="#ffffff" stroke="#0f766e" stroke-opacity="0.15" stroke-width="1"/>
+  <rect x="630" y="319" width="132" height="29" rx="8" fill="#0a1419" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
   <text x="696" y="338" text-anchor="middle" class="mono fg" font-size="11.5">@tuanha-98</text>
 
-  <rect x="772" y="319" width="94" height="29" rx="8" fill="#ffffff" stroke="#0f766e" stroke-opacity="0.15" stroke-width="1"/>
+  <rect x="772" y="319" width="94" height="29" rx="8" fill="#0a1419" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
   <text x="819" y="338" text-anchor="middle" class="mono fg" font-size="11.5">EVM · DeFi</text>
 
-  <rect x="876" y="319" width="94" height="29" rx="8" fill="#dff6f2" stroke="#0f766e" stroke-opacity="0.30" stroke-width="1"/>
+  <rect x="876" y="319" width="94" height="29" rx="8" fill="#112b30" stroke="#2dd4bf" stroke-opacity="0.30" stroke-width="1"/>
   <text x="923" y="338" text-anchor="middle" class="mono pri" font-size="11.5" font-weight="600">✦ Active</text>
   </g>
 </svg>
