@@ -6,14 +6,14 @@
     <img src="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/banners/banner-qionghua.webp" alt="Tuanha-98 profile banner" width="100%" />
   </a>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-top-dark.svg?v=202612161029" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-top-light.svg?v=202612161029" />
-    <img alt="Neofetch terminal and GitHub stats" src="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-top-dark.svg?v=202612161029" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-top-dark.svg?v=202612161031" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-top-light.svg?v=202612161031" />
+    <img alt="Neofetch terminal and GitHub stats" src="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-top-dark.svg?v=202612161031" width="100%" />
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-bottom-dark.svg?v=202612161029" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-bottom-light.svg?v=202612161029" />
-    <img alt="Tech stack and contribution snake" src="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-bottom-dark.svg?v=202612161029" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-bottom-dark.svg?v=202612161031" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-bottom-light.svg?v=202612161031" />
+    <img alt="Tech stack and contribution snake" src="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-bottom-dark.svg?v=202612161031" width="100%" />
   </picture>
 </p>
 
