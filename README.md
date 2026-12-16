@@ -2,9 +2,9 @@
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-top-dark-2733f2199066.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-top-light-4c0ed09e785a.svg" />
-    <img alt="Neofetch terminal and GitHub stats" src="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-top-dark-2733f2199066.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-top-dark-3a40711f26bd.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-top-light-e593c8609674.svg" />
+    <img alt="Neofetch terminal and GitHub stats" src="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-top-dark-3a40711f26bd.svg" width="100%" />
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tuanha-98/tuanha-98/main/assets/bento-bottom-dark-eeb9deab9f49.svg" />
