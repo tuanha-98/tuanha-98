@@ -481,19 +481,19 @@ def render_bento_top_svg(
 
   <text x="28" y="144" class="mono tpri" font-size="13" font-weight="600">Focus</text>
   <text x="148" y="144" class="mono tpri" font-size="13" font-weight="600">:</text>
-  <text x="163" y="144" class="mono tfg" font-size="13">EVM protocols &amp; DeFi</text>
+  <text x="163" y="144" class="mono tfg" font-size="13">EVM Protocols · DeFi · Algorithms · Optimization</text>
 
   <text x="28" y="174" class="mono tpri" font-size="13" font-weight="600">Stack</text>
   <text x="148" y="174" class="mono tpri" font-size="13" font-weight="600">:</text>
-  <text x="163" y="174" class="mono tfg" font-size="13">Solidity · TypeScript · Go · Rust</text>
+  <text x="163" y="174" class="mono tfg" font-size="13">Solidity · Go · Rust · TypeScript</text>
 
   <text x="28" y="204" class="mono tpri" font-size="13" font-weight="600">Explore</text>
   <text x="148" y="204" class="mono tpri" font-size="13" font-weight="600">:</text>
-  <text x="163" y="204" class="mono tfg" font-size="13">Smart contracts · Routing · Security</text>
+  <text x="163" y="204" class="mono tfg" font-size="13">Backend Systems · Software Architecture</text>
 
   <text x="28" y="234" class="mono tpri" font-size="13" font-weight="600">Build</text>
   <text x="148" y="234" class="mono tpri" font-size="13" font-weight="600">:</text>
-  <text x="163" y="234" class="mono tfg" font-size="13">solcity · evm-utilities · curve-utils</text>
+  <text x="163" y="234" class="mono tfg" font-size="13">DeFi Aggregator · Token Validator</text>
 
   <text x="28" y="264" class="mono tpri" font-size="13" font-weight="600">Location</text>
   <text x="148" y="264" class="mono tpri" font-size="13" font-weight="600">:</text>
