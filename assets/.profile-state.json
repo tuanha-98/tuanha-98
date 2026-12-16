@@ -1,7 +1,7 @@
 {
   "format_version": 3,
   "theme": "qionghua",
-  "contributions": 1168,
+  "contributions": 1169,
   "public_repos": 7,
   "prs": 2,
   "years": 2,
@@ -169,5 +169,22 @@
       0
     ]
   ],
-  "weekly_counts": null
+  "weekly_counts": [
+    22,
+    18,
+    22,
+    60,
+    17,
+    5,
+    12,
+    7,
+    6,
+    29,
+    44,
+    18,
+    86,
+    20,
+    38,
+    63
+  ]
 }
