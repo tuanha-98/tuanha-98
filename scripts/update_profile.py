@@ -528,7 +528,7 @@ def render_bento_top_svg(
 
   <!-- Language share donut with direct legend -->
   <line x1="630" y1="235" x2="970" y2="235" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
-  <text x="630" y="252" class="sans muted" font-size="11.5">Language share · GitWrapper snapshot</text>
+  <text x="630" y="252" class="sans muted" font-size="11.5">Language share</text>
   <g transform="rotate(-90 {donut_x} {donut_y})">
     <circle cx="{donut_x}" cy="{donut_y}" r="{donut_r}" fill="none" stroke="{p["divider"]}" stroke-opacity="0.2" stroke-width="11"/>
     {"".join(language_arcs)}
