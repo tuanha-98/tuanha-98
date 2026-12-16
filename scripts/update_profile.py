@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import base64
 import datetime as dt
+import hashlib
 import html
 import json
 import os
@@ -793,57 +794,38 @@ def render_bento_bottom_svg(
 '''
 
 
-def render_readme(theme: dict[str, Any], cache_ver: str) -> str:
-    tid = theme["id"]
+def render_readme(theme: dict[str, Any], filenames: dict[str, str]) -> str:
     badge = theme["badge_hex"]
     raw_base = f"https://raw.githubusercontent.com/{USERNAME}/{USERNAME}/main/assets"
     profile = f"https://github.com/{USERNAME}"
 
     return f'''<div align="center">
 
-<!-- Daily time-of-day rotating hero banner (Vietnam UTC+7) -->
 <p>
-  <a href="{profile}">
-    <img src="{raw_base}/banners/banner-{tid}.webp" alt="Tuanha-98 profile banner" width="100%" />
-  </a>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="{raw_base}/bento-top-dark.svg?v={cache_ver}" />
-    <source media="(prefers-color-scheme: light)" srcset="{raw_base}/bento-top-light.svg?v={cache_ver}" />
-    <img alt="Neofetch terminal and GitHub stats" src="{raw_base}/bento-top-dark.svg?v={cache_ver}" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="{raw_base}/{filenames['top-dark']}" />
+    <source media="(prefers-color-scheme: light)" srcset="{raw_base}/{filenames['top-light']}" />
+    <img alt="Neofetch terminal and GitHub stats" src="{raw_base}/{filenames['top-dark']}" width="100%" />
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="{raw_base}/bento-bottom-dark.svg?v={cache_ver}" />
-    <source media="(prefers-color-scheme: light)" srcset="{raw_base}/bento-bottom-light.svg?v={cache_ver}" />
-    <img alt="Tech stack and contribution snake" src="{raw_base}/bento-bottom-dark.svg?v={cache_ver}" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="{raw_base}/{filenames['bottom-dark']}" />
+    <source media="(prefers-color-scheme: light)" srcset="{raw_base}/{filenames['bottom-light']}" />
+    <img alt="Tech stack and contribution snake" src="{raw_base}/{filenames['bottom-dark']}" width="100%" />
   </picture>
 </p>
 
-<!-- Quick links, colored to match the active theme -->
+<!-- Uniform badges with theme-matched color and a dark label -->
 <p>
-  <a href="{profile}"><img src="https://img.shields.io/badge/GitHub-tuanha--98-{badge}?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile" /></a>
-  <a href="{profile}/solcity"><img src="https://img.shields.io/badge/Project-solcity-{badge}?style=for-the-badge&logo=ethereum&logoColor=white" alt="solcity" /></a>
-  <a href="{profile}/evm-utilities"><img src="https://img.shields.io/badge/Project-evm--utilities-{badge}?style=for-the-badge&logo=ethereum&logoColor=white" alt="evm-utilities" /></a>
-  <a href="{profile}/curve-utils"><img src="https://img.shields.io/badge/Project-curve--utils-{badge}?style=for-the-badge&logo=go&logoColor=white" alt="curve-utils" /></a>
+  <a href="{profile}"><img src="https://img.shields.io/badge/GitHub-tuanha--98-{badge}?style=for-the-badge&labelColor=1F2937&logo=github&logoColor=white" alt="GitHub profile" /></a>&nbsp;
+  <a href="{profile}/solcity"><img src="https://img.shields.io/badge/Project-solcity-{badge}?style=for-the-badge&labelColor=1F2937&logo=ethereum&logoColor=white" alt="solcity" /></a>&nbsp;
+  <a href="{profile}/evm-utilities"><img src="https://img.shields.io/badge/Project-evm--utilities-{badge}?style=for-the-badge&labelColor=1F2937&logo=ethereum&logoColor=white" alt="evm-utilities" /></a>&nbsp;
+  <a href="{profile}/curve-utils"><img src="https://img.shields.io/badge/Project-curve--utils-{badge}?style=for-the-badge&labelColor=1F2937&logo=go&logoColor=white" alt="curve-utils" /></a>
 </p>
 
-<!-- Organizations -->
 <p>
-  <a href="https://github.com/coin98"><img src="https://img.shields.io/badge/Org-coin98-6366f1?style=flat-square&logo=github&logoColor=white" alt="coin98" /></a>
-  <a href="https://github.com/agg-labs"><img src="https://img.shields.io/badge/Org-agg--labs-6366f1?style=flat-square&logo=github&logoColor=white" alt="agg-labs" /></a>
+  <a href="https://github.com/coin98"><img src="https://img.shields.io/badge/Org-coin98-{badge}?style=for-the-badge&labelColor=1F2937&logo=github&logoColor=white" alt="coin98" /></a>&nbsp;
+  <a href="https://github.com/agg-labs"><img src="https://img.shields.io/badge/Org-agg--labs-{badge}?style=for-the-badge&labelColor=1F2937&logo=github&logoColor=white" alt="agg-labs" /></a>
 </p>
-
-<details>
-<summary><sub>✦ Preview all three daily rotating banner editions (Daylight · Twilight · Midnight · UTC+7)</sub></summary>
-
-<br/>
-
-| Edition | Active Hours (Vietnam / UTC+7) | Preview |
-| :--- | :--- | :---: |
-| **Daylight** | `06:00 – 18:00` | <img src="{raw_base}/banners/thumb-qionghua.webp" width="240" alt="Daylight Edition" /> |
-| **Twilight** | `18:00 – 22:00` | <img src="{raw_base}/banners/thumb-zilan.webp" width="240" alt="Twilight Edition" /> |
-| **Midnight** | `22:00 – 06:00` | <img src="{raw_base}/banners/thumb-xuanye.webp" width="240" alt="Midnight Edition" /> |
-
-</details>
 
 </div>
 '''
@@ -853,13 +835,13 @@ def main() -> None:
     now_vn = get_vn_now()
     theme = pick_theme(now_vn)
     stats = fetch_github_stats(USERNAME, GITHUB_TOKEN)
-    cache_ver = now_vn.strftime("%Y%m%d%H%M")
 
     assets_dir = ROOT / "assets"
     assets_dir.mkdir(parents=True, exist_ok=True)
     state_file = assets_dir / ".profile-state.json"
 
     cur_state = {
+        "format_version": 2,
         "theme": theme["id"],
         "contributions": stats["contributions"],
         "public_repos": stats["public_repos"],
@@ -880,19 +862,22 @@ def main() -> None:
         except (ValueError, OSError):
             pass
 
-    (assets_dir / "bento-top-dark.svg").write_text(
-        render_bento_top_svg(theme, "dark", stats, now_vn), encoding="utf-8"
-    )
-    (assets_dir / "bento-top-light.svg").write_text(
-        render_bento_top_svg(theme, "light", stats, now_vn), encoding="utf-8"
-    )
-    (assets_dir / "bento-bottom-dark.svg").write_text(
-        render_bento_bottom_svg(theme, "dark", stats, now_vn), encoding="utf-8"
-    )
-    (assets_dir / "bento-bottom-light.svg").write_text(
-        render_bento_bottom_svg(theme, "light", stats, now_vn), encoding="utf-8"
-    )
-    (ROOT / "README.md").write_text(render_readme(theme, cache_ver), encoding="utf-8")
+    rendered = {
+        "top-dark": render_bento_top_svg(theme, "dark", stats, now_vn),
+        "top-light": render_bento_top_svg(theme, "light", stats, now_vn),
+        "bottom-dark": render_bento_bottom_svg(theme, "dark", stats, now_vn),
+        "bottom-light": render_bento_bottom_svg(theme, "light", stats, now_vn),
+    }
+    filenames = {}
+    for key, svg in rendered.items():
+        digest = hashlib.sha256(svg.encode("utf-8")).hexdigest()[:12]
+        filename = f"bento-{key}-{digest}.svg"
+        filenames[key] = filename
+        (assets_dir / filename).write_text(svg, encoding="utf-8")
+        for stale in assets_dir.glob(f"bento-{key}*.svg"):
+            if stale.name != filename:
+                stale.unlink()
+    (ROOT / "README.md").write_text(render_readme(theme, filenames), encoding="utf-8")
     state_file.write_text(json.dumps(cur_state, indent=2) + "\n", encoding="utf-8")
 
     print(

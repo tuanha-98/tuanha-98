@@ -6,7 +6,6 @@ on:
     paths:
       - "scripts/update_profile.py"
       - ".github/workflows/update-profile.yml"
-      - "assets/banners/**"
   schedule:
     # Hourly so each Vietnam-time theme transition happens within 23 minutes.
     - cron: "23 * * * *"
@@ -46,7 +45,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/bento-top-dark.svg assets/bento-top-light.svg assets/bento-bottom-dark.svg assets/bento-bottom-light.svg assets/.profile-state.json
+          git add -A README.md assets
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
