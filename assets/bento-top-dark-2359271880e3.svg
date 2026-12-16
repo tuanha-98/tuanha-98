@@ -86,15 +86,15 @@
 
   <!-- Contribution line chart: annual total and 16-week trend -->
   <text x="630" y="64" class="sans muted" font-size="11.5">Contributions · 1Y</text>
-  <text x="630" y="100" class="mono fg" font-size="29" font-weight="700">1,169</text>
+  <text x="630" y="100" class="mono fg" font-size="29" font-weight="700">1,187</text>
   <text x="970" y="64" text-anchor="end" class="mono muted" font-size="10.5">16-WEEK TREND</text>
   <text x="970" y="100" text-anchor="end" class="sans muted" font-size="10.5">Contributions / week</text>
   <line x1="630" y1="126" x2="970" y2="126" stroke="#94a3b8" stroke-opacity="0.16" stroke-width="1"/>
   <line x1="630" y1="165.5" x2="970" y2="165.5" stroke="#94a3b8" stroke-opacity="0.16" stroke-width="1"/>
   <line x1="630" y1="205" x2="970" y2="205" stroke="#94a3b8" stroke-opacity="0.22" stroke-width="1"/>
-  <path d="M630.0,205.0 L630.0,184.8 L652.7,188.5 L675.3,184.8 L698.0,149.9 L720.7,189.4 L743.3,200.4 L766.0,194.0 L788.7,198.6 L811.3,199.5 L834.0,178.4 L856.7,164.6 L879.3,188.5 L902.0,126.0 L924.7,186.6 L947.3,170.1 L970.0,147.1 L970.0,205.0 Z" fill="url(#activityFill)"/>
-  <polyline points="630.0,184.8 652.7,188.5 675.3,184.8 698.0,149.9 720.7,189.4 743.3,200.4 766.0,194.0 788.7,198.6 811.3,199.5 834.0,178.4 856.7,164.6 879.3,188.5 902.0,126.0 924.7,186.6 947.3,170.1 970.0,147.1" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="970.0" cy="147.1" r="3.6" fill="#2dd4bf" stroke="#0f1c22" stroke-width="1.3"/>
+  <path d="M630.0,205.0 L630.0,184.8 L652.7,188.5 L675.3,184.8 L698.0,149.9 L720.7,189.4 L743.3,200.4 L766.0,194.0 L788.7,198.6 L811.3,199.5 L834.0,178.4 L856.7,164.6 L879.3,188.5 L902.0,126.0 L924.7,186.6 L947.3,170.1 L970.0,130.6 L970.0,205.0 Z" fill="url(#activityFill)"/>
+  <polyline points="630.0,184.8 652.7,188.5 675.3,184.8 698.0,149.9 720.7,189.4 743.3,200.4 766.0,194.0 788.7,198.6 811.3,199.5 834.0,178.4 856.7,164.6 879.3,188.5 902.0,126.0 924.7,186.6 947.3,170.1 970.0,130.6" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="970.0" cy="130.6" r="3.6" fill="#2dd4bf" stroke="#0f1c22" stroke-width="1.3"/>
   <text x="630" y="221" class="mono muted" font-size="9.5">Older</text>
   <text x="970" y="221" text-anchor="end" class="mono muted" font-size="9.5">Recent</text>
 
