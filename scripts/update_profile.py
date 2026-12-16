@@ -687,9 +687,9 @@ def render_bento_bottom_svg(
     gx0 = 464.0
     gy0 = 56.0
     pitch_x = 32.2
-    pitch_y = 22.8
-    cell_w = 24.0
-    cell_h = 17.5
+    pitch_y = 23.5
+    cell_w = 20.0
+    cell_h = 20.0
 
     path = build_snake_loop(weeks, GRID_COLS, GRID_ROWS)
     n_steps = max(1, len(path))
@@ -793,8 +793,7 @@ def render_bento_bottom_svg(
                 f'</g>'
             )
         else:
-            inset_x = min(3.0, seg * 0.44)
-            inset_y = min(2.2, seg * 0.34)
+            inset_x = inset_y = min(3.0, seg * 0.44)
             sw = cell_w - inset_x * 2
             sh = cell_h - inset_y * 2
             opacity = max(0.38, 0.96 - seg * 0.09)
