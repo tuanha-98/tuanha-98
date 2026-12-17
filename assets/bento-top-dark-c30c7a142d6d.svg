@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="611" viewBox="0 0 1000 382" role="img" aria-label="Tuanha-98 Terminal and Profile Activity and Language Charts">
   <defs>
     <linearGradient id="termLine" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.9"/>
-      <stop offset="55%" stop-color="#2dd4bf" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#eab308" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#f87171" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="activityFill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#eab308" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#eab308" stop-opacity="0"/>
     </linearGradient>
     <style>
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", monospace; }
       .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
-      .fg { fill: #ecfeff; }
-      .muted { fill: #8eb2b8; }
-      .pri { fill: #2dd4bf; }
-      .sec { fill: #7dd3fc; }
-      .tfg { fill: #ecfeff; }
-      .tmuted { fill: #8eb2b8; }
-      .tpri { fill: #2dd4bf; }
-      .tsec { fill: #7dd3fc; }
-      .tgold { fill: #fef08a; }
+      .fg { fill: #f1f5f9; }
+      .muted { fill: #8b949e; }
+      .pri { fill: #eab308; }
+      .sec { fill: #f87171; }
+      .tfg { fill: #f1f5f9; }
+      .tmuted { fill: #8b949e; }
+      .tpri { fill: #eab308; }
+      .tsec { fill: #f87171; }
+      .tgold { fill: #fde68a; }
       @keyframes blink {
         0%, 49% { opacity: 1; }
         50%, 100% { opacity: 0; }
@@ -31,8 +31,8 @@
 
   <g transform="translate(0, 12)">
   <!-- ==================== LEFT BENTO CARD: TALLER NEOFETCH TERMINAL (x=1..585, h=368) ==================== -->
-  <rect x="1" y="1" width="584" height="368" rx="13" fill="#09151a" stroke="#2dd4bf" stroke-opacity="0.34" stroke-width="1"/>
-  <path d="M14 1.5 H572 A12.5 12.5 0 0 1 584.5 14 V42 H1.5 V14 A12.5 12.5 0 0 1 14 1.5 Z" fill="#0d1f26"/>
+  <rect x="1" y="1" width="584" height="368" rx="13" fill="#0b0f1a" stroke="#eab308" stroke-opacity="0.34" stroke-width="1"/>
+  <path d="M14 1.5 H572 A12.5 12.5 0 0 1 584.5 14 V42 H1.5 V14 A12.5 12.5 0 0 1 14 1.5 Z" fill="#101524"/>
   <line x1="1" y1="42" x2="585" y2="42" stroke="#94a3b8" stroke-opacity="0.14" stroke-width="1"/>
 
   <circle cx="24" cy="22" r="5.5" fill="#fb7185"/>
@@ -70,17 +70,17 @@
   <text x="148" y="264" class="mono tpri" font-size="13" font-weight="600">:</text>
   <text x="163" y="264" class="mono tfg" font-size="13">Vietnam · UTC+7</text>
 
-  <rect x="28" y="294" width="20" height="11" rx="2.5" fill="#134e4a" stroke="#94a3b8" stroke-opacity="0.25" stroke-width="0.6"/><rect x="54" y="294" width="20" height="11" rx="2.5" fill="#2dd4bf" stroke="#94a3b8" stroke-opacity="0.25" stroke-width="0.6"/><rect x="80" y="294" width="20" height="11" rx="2.5" fill="#7dd3fc" stroke="#94a3b8" stroke-opacity="0.25" stroke-width="0.6"/><rect x="106" y="294" width="20" height="11" rx="2.5" fill="#fef08a" stroke="#94a3b8" stroke-opacity="0.25" stroke-width="0.6"/>
+  <rect x="28" y="294" width="20" height="11" rx="2.5" fill="#0f172a" stroke="#94a3b8" stroke-opacity="0.25" stroke-width="0.6"/><rect x="54" y="294" width="20" height="11" rx="2.5" fill="#eab308" stroke="#94a3b8" stroke-opacity="0.25" stroke-width="0.6"/><rect x="80" y="294" width="20" height="11" rx="2.5" fill="#dc2626" stroke="#94a3b8" stroke-opacity="0.25" stroke-width="0.6"/><rect x="106" y="294" width="20" height="11" rx="2.5" fill="#fef3c7" stroke="#94a3b8" stroke-opacity="0.25" stroke-width="0.6"/>
   <text x="142" y="304" class="mono tmuted" font-size="12">Fueled by coffee and questionable commits</text>
 
   <text x="28" y="342" class="mono" font-size="13">
     <tspan class="tsec" font-weight="700">&#10095;</tspan>
     <tspan class="tmuted"> ls ~/projects/</tspan>
   </text>
-  <rect x="166" y="329" width="8" height="15.5" rx="1.5" fill="#2dd4bf" class="cursor"/>
+  <rect x="166" y="329" width="8" height="15.5" rx="1.5" fill="#eab308" class="cursor"/>
 
   <!-- ==================== RIGHT BENTO CARD: PROFILE CHARTS (x=603..999, h=368) ==================== -->
-  <rect x="603" y="1" width="396" height="368" rx="13" fill="#0f1c22" stroke="#2dd4bf" stroke-opacity="0.24" stroke-width="1"/>
+  <rect x="603" y="1" width="396" height="368" rx="13" fill="#121622" stroke="#eab308" stroke-opacity="0.24" stroke-width="1"/>
 
   <text x="630" y="36" class="sans pri" font-size="13.5" font-weight="700">&#10022; PROFILE</text>
 
@@ -93,8 +93,8 @@
   <line x1="630" y1="165.5" x2="970" y2="165.5" stroke="#94a3b8" stroke-opacity="0.16" stroke-width="1"/>
   <line x1="630" y1="205" x2="970" y2="205" stroke="#94a3b8" stroke-opacity="0.22" stroke-width="1"/>
   <path d="M630.0,205.0 L630.0,193.4 L652.7,195.5 L675.3,193.4 L698.0,173.4 L720.7,196.0 L743.3,202.4 L766.0,198.7 L788.7,201.3 L811.3,201.8 L834.0,189.7 L856.7,181.8 L879.3,195.5 L902.0,159.7 L924.7,194.5 L947.3,185.0 L970.0,126.0 L970.0,205.0 Z" fill="url(#activityFill)"/>
-  <polyline points="630.0,193.4 652.7,195.5 675.3,193.4 698.0,173.4 720.7,196.0 743.3,202.4 766.0,198.7 788.7,201.3 811.3,201.8 834.0,189.7 856.7,181.8 879.3,195.5 902.0,159.7 924.7,194.5 947.3,185.0 970.0,126.0" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="970.0" cy="126.0" r="3.6" fill="#2dd4bf" stroke="#0f1c22" stroke-width="1.3"/>
+  <polyline points="630.0,193.4 652.7,195.5 675.3,193.4 698.0,173.4 720.7,196.0 743.3,202.4 766.0,198.7 788.7,201.3 811.3,201.8 834.0,189.7 856.7,181.8 879.3,195.5 902.0,159.7 924.7,194.5 947.3,185.0 970.0,126.0" fill="none" stroke="#eab308" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="970.0" cy="126.0" r="3.6" fill="#eab308" stroke="#121622" stroke-width="1.3"/>
   <text x="630" y="221" class="mono muted" font-size="9.5">Older</text>
   <text x="970" y="221" text-anchor="end" class="mono muted" font-size="9.5">Recent</text>
 
@@ -103,10 +103,10 @@
   <text x="630" y="252" class="sans muted" font-size="11.5">Language share</text>
   <g transform="rotate(-90 672.0 293.0)">
     <circle cx="672.0" cy="293.0" r="28.0" fill="none" stroke="#94a3b8" stroke-opacity="0.2" stroke-width="11"/>
-    <circle cx="672.0" cy="293.0" r="28.0" fill="none" stroke="#2dd4bf" stroke-width="11" stroke-dasharray="54.50 121.43" stroke-dashoffset="-0.00"/><circle cx="672.0" cy="293.0" r="28.0" fill="none" stroke="#38bdf8" stroke-width="11" stroke-dasharray="43.94 131.99" stroke-dashoffset="-56.30"/><circle cx="672.0" cy="293.0" r="28.0" fill="none" stroke="#c084fc" stroke-width="11" stroke-dasharray="40.42 135.51" stroke-dashoffset="-102.04"/><circle cx="672.0" cy="293.0" r="28.0" fill="none" stroke="#fb923c" stroke-width="11" stroke-dasharray="22.83 153.10" stroke-dashoffset="-144.26"/><circle cx="672.0" cy="293.0" r="28.0" fill="none" stroke="#6366f1" stroke-width="11" stroke-dasharray="5.24 170.69" stroke-dashoffset="-168.89"/>
+    <circle cx="672.0" cy="293.0" r="28.0" fill="none" stroke="#eab308" stroke-width="11" stroke-dasharray="54.50 121.43" stroke-dashoffset="-0.00"/><circle cx="672.0" cy="293.0" r="28.0" fill="none" stroke="#f87171" stroke-width="11" stroke-dasharray="43.94 131.99" stroke-dashoffset="-56.30"/><circle cx="672.0" cy="293.0" r="28.0" fill="none" stroke="#c084fc" stroke-width="11" stroke-dasharray="40.42 135.51" stroke-dashoffset="-102.04"/><circle cx="672.0" cy="293.0" r="28.0" fill="none" stroke="#fb923c" stroke-width="11" stroke-dasharray="22.83 153.10" stroke-dashoffset="-144.26"/><circle cx="672.0" cy="293.0" r="28.0" fill="none" stroke="#60a5fa" stroke-width="11" stroke-dasharray="5.24 170.69" stroke-dashoffset="-168.89"/>
   </g>
   <text x="672.0" y="296.0" text-anchor="middle" class="mono pri" font-size="9.5" font-weight="700">CODE</text>
-  <circle cx="744" cy="259.5" r="3.5" fill="#2dd4bf"/><text x="755" y="263" class="sans fg" font-size="10.5">TypeScript</text><text x="970" y="263" text-anchor="end" class="mono muted" font-size="10.5">32%</text><circle cx="744" cy="275.5" r="3.5" fill="#38bdf8"/><text x="755" y="279" class="sans fg" font-size="10.5">Solidity</text><text x="970" y="279" text-anchor="end" class="mono muted" font-size="10.5">26%</text><circle cx="744" cy="291.5" r="3.5" fill="#c084fc"/><text x="755" y="295" class="sans fg" font-size="10.5">Python</text><text x="970" y="295" text-anchor="end" class="mono muted" font-size="10.5">24%</text><circle cx="744" cy="307.5" r="3.5" fill="#fb923c"/><text x="755" y="311" class="sans fg" font-size="10.5">Go</text><text x="970" y="311" text-anchor="end" class="mono muted" font-size="10.5">14%</text><circle cx="744" cy="323.5" r="3.5" fill="#6366f1"/><text x="755" y="327" class="sans fg" font-size="10.5">SCSS</text><text x="970" y="327" text-anchor="end" class="mono muted" font-size="10.5">4%</text>
+  <circle cx="744" cy="259.5" r="3.5" fill="#eab308"/><text x="755" y="263" class="sans fg" font-size="10.5">TypeScript</text><text x="970" y="263" text-anchor="end" class="mono muted" font-size="10.5">32%</text><circle cx="744" cy="275.5" r="3.5" fill="#f87171"/><text x="755" y="279" class="sans fg" font-size="10.5">Solidity</text><text x="970" y="279" text-anchor="end" class="mono muted" font-size="10.5">26%</text><circle cx="744" cy="291.5" r="3.5" fill="#c084fc"/><text x="755" y="295" class="sans fg" font-size="10.5">Python</text><text x="970" y="295" text-anchor="end" class="mono muted" font-size="10.5">24%</text><circle cx="744" cy="307.5" r="3.5" fill="#fb923c"/><text x="755" y="311" class="sans fg" font-size="10.5">Go</text><text x="970" y="311" text-anchor="end" class="mono muted" font-size="10.5">14%</text><circle cx="744" cy="323.5" r="3.5" fill="#60a5fa"/><text x="755" y="327" class="sans fg" font-size="10.5">SCSS</text><text x="970" y="327" text-anchor="end" class="mono muted" font-size="10.5">4%</text>
   <line x1="630" y1="339" x2="970" y2="339" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
   <text x="630" y="356" class="mono muted" font-size="10.5">7 repos · 2 PRs · 2+ yrs on GitHub</text>
   </g>
