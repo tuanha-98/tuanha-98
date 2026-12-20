@@ -1,8 +1,8 @@
 {
   "format_version": 3,
-  "theme": "zilan",
-  "contributions": 1295,
-  "public_repos": 6,
+  "theme": "xuanye",
+  "contributions": 1297,
+  "public_repos": 7,
   "prs": 0,
   "years": 2,
   "languages": [
@@ -147,7 +147,7 @@
     ],
     [
       0,
-      3,
+      2,
       1,
       1,
       1,
@@ -189,6 +189,6 @@
     20,
     38,
     150,
-    40
+    42
   ]
 }
